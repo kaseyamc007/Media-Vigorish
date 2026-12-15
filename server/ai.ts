@@ -179,7 +179,7 @@ Would you like to book a package or receive a customized formal proposal for you
   // Contact info
   if (/contact|email|phone|call|whatsapp|reach/i.test(q)) {
     return {
-      reply: `You can reach our creative team directly via phone at +260 97 989 4567, email at mediavigorish@gmail.com, or visit our physical studio at Chibuluma Road, New Kasama, Lusaka, Zambia. You can also chat right here in this live support interface, and I can notify a creative lead right now if you wish!`,
+      reply: `You can reach our creative team directly via phone at +260 97 989 4567, email at info@mediavigorish.com, or visit our physical studio at Chibuluma Road, New Kasama, Lusaka, Zambia. You can also chat right here in this live support interface, and I can notify a creative lead right now if you wish!`,
       escalate: false,
       reason: ''
     };

@@ -454,8 +454,25 @@
       background: #000000;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 40px 20px;
+      padding: 48px 20px;
       position: relative;
+      overflow: hidden;
+    }
+    .apple-metrics-banner::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 75%;
+      height: 140%;
+      background: radial-gradient(ellipse at center, rgba(41, 151, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apple-metrics-banner.in-view::before {
+      opacity: 1;
     }
     .apple-metrics-grid {
       max-width: 1040px;
@@ -464,19 +481,33 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 24px;
       text-align: center;
+      position: relative;
+      z-index: 1;
     }
     .apple-metric-item {
       position: relative;
-      padding: 10px 12px;
-      border-radius: 14px;
-      transition: background 0.3s ease, transform 0.25s ease;
+      padding: 14px 16px;
+      border-radius: 16px;
+      transition: background 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      will-change: opacity, transform, filter;
+    }
+    .apple-metrics-banner.observe-ready .apple-metric-item {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      filter: blur(4px);
+    }
+    .apple-metrics-banner.observe-ready .apple-metric-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
     .apple-metric-item:hover {
       background: rgba(255, 255, 255, 0.04);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     .apple-metric-countdown-wrap {
       display: inline-flex;
@@ -487,38 +518,38 @@
     }
     .apple-metric-item h4,
     .apple-metric-value {
-      font-size: clamp(30px, 3.6vw, 42px);
+      font-size: clamp(32px, 3.8vw, 44px);
       font-weight: 750;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       color: #f5f5f7;
       margin: 0;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
       display: inline-block;
-      transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.25s ease;
+      transition: color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.3s ease;
     }
     .apple-metric-item.counting .apple-metric-value {
       color: #ffffff;
-      text-shadow: 0 0 20px rgba(41, 151, 255, 0.4);
+      text-shadow: 0 0 24px rgba(41, 151, 255, 0.5), 0 0 44px rgba(41, 151, 255, 0.25);
     }
     .apple-metric-item.counted-complete .apple-metric-value {
       color: #f5f5f7;
     }
     .apple-metric-item.counted-pop .apple-metric-value {
-      animation: metricCountPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: metricCountPop 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes metricCountPop {
       0% { transform: scale(1); }
-      40% { transform: scale(1.08); color: #2997ff; text-shadow: 0 0 22px rgba(41, 151, 255, 0.65); }
+      40% { transform: scale(1.09); color: #64d2ff; text-shadow: 0 0 28px rgba(41, 151, 255, 0.85); }
       100% { transform: scale(1); color: #f5f5f7; }
     }
     .apple-metric-progress-track {
-      width: 38px;
-      height: 2px;
+      width: 44px;
+      height: 2.5px;
       background: rgba(255, 255, 255, 0.1);
-      border-radius: 2px;
-      margin: 8px auto 4px;
+      border-radius: 999px;
+      margin: 10px auto 6px;
       overflow: hidden;
       position: relative;
     }
@@ -526,12 +557,14 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #2997ff, #64d2ff);
-      border-radius: 2px;
-      transition: width 0.05s linear;
+      border-radius: 999px;
+      box-shadow: 0 0 8px rgba(41, 151, 255, 0.6);
+      will-change: width;
     }
     .apple-metric-item.counted-complete .apple-metric-progress-bar {
       width: 100%;
-      background: rgba(41, 151, 255, 0.4);
+      background: rgba(41, 151, 255, 0.45);
+      box-shadow: 0 0 10px rgba(41, 151, 255, 0.3);
     }
     .apple-metric-item p {
       font-size: 13px;
@@ -539,6 +572,22 @@
       letter-spacing: -0.01em;
       line-height: 1.4;
       margin: 0;
+      transition: color 0.3s ease;
+    }
+    .apple-metric-item:hover p {
+      color: #a1a1a6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .apple-metrics-banner.observe-ready .apple-metric-item {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .apple-metric-item.counted-pop .apple-metric-value {
+        animation: none !important;
+      }
     }
 
     /* Section Styling */
@@ -749,8 +798,15 @@
     /* Live Search & Filter Input */
     .apple-faq-search-wrapper {
       position: relative;
-      max-width: 620px;
+      max-width: 680px;
       margin: 0 auto 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .apple-faq-search-box {
+      position: relative;
+      width: 100%;
       display: flex;
       align-items: center;
     }
@@ -769,6 +825,7 @@
       transition: color 0.2s ease;
       z-index: 2;
     }
+    .apple-faq-search-box:focus-within .apple-faq-search-icon,
     .apple-faq-search-wrapper:focus-within .apple-faq-search-icon {
       color: var(--apple-blue);
     }
@@ -865,6 +922,111 @@
     }
     .apple-faq-search-clear:active {
       transform: scale(0.92);
+    }
+
+    /* 'Filter by' Category Buttons Row in Search Wrapper */
+    .apple-faq-filter-by-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 2px 4px;
+    }
+    .apple-faq-filter-by-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--apple-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .apple-faq-section.dark .apple-faq-filter-by-label {
+      color: #8e8e93;
+    }
+    .apple-faq-filter-by-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .apple-faq-tag-chip {
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 980px;
+      padding: 4.5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-text-dark);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+      font-family: inherit;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5.5px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .apple-faq-tag-chip .chip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #8e8e93;
+      transition: background 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .apple-faq-tag-chip:hover {
+      background: rgba(0, 113, 227, 0.08);
+      border-color: rgba(0, 113, 227, 0.28);
+      color: var(--apple-blue);
+      transform: translateY(-1px);
+    }
+    .apple-faq-tag-chip:hover .chip-dot {
+      background: var(--apple-blue);
+      transform: scale(1.3);
+    }
+    .apple-faq-tag-chip.active {
+      background: var(--apple-blue);
+      border-color: var(--apple-blue);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 113, 227, 0.35);
+    }
+    .apple-faq-tag-chip.active .chip-dot {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+    .apple-faq-section.dark .apple-faq-tag-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #e5e5ea;
+    }
+    .apple-faq-section.dark .apple-faq-tag-chip .chip-dot {
+      background: #636366;
+    }
+    .apple-faq-section.dark .apple-faq-tag-chip:hover {
+      background: rgba(41, 151, 255, 0.16);
+      border-color: rgba(41, 151, 255, 0.45);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .apple-faq-section.dark .apple-faq-tag-chip:hover .chip-dot {
+      background: #64d2ff;
+    }
+    .apple-faq-section.dark .apple-faq-tag-chip.active {
+      background: var(--apple-blue);
+      border-color: var(--apple-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 12px rgba(41, 151, 255, 0.45);
+    }
+    .apple-faq-tag-chip.active .chip-dot {
+      background: #ffffff;
     }
 
     /* Accordion Stack */
@@ -1140,6 +1302,26 @@
         font-size: 13.5px;
         padding: 12px 70px 12px 42px;
       }
+      .apple-faq-filter-by-row {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .apple-faq-filter-by-chips {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .apple-faq-filter-by-chips::-webkit-scrollbar {
+        display: none;
+      }
+      .apple-faq-tag-chip {
+        flex-shrink: 0;
+        font-size: 11.5px;
+        padding: 4px 10px;
+      }
     }
 
     /* Apple Studio Configurator (Pricing) */
@@ -1360,6 +1542,636 @@
       .apple-case-studies-strip { grid-template-columns: 1fr; }
       .apple-footer-grid { grid-template-columns: 1fr 1fr; }
       .apple-metrics-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    }
+
+    /* =========================================================
+       CREATIVE 3D EXPLODED VIEW SHOWCASE
+       ========================================================= */
+    .apple-exploded-section {
+      background: #06080d;
+      color: #f5f5f7;
+      padding: 96px 20px;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .apple-exploded-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 32% 52%, rgba(41, 151, 255, 0.1) 0%, rgba(0, 0, 0, 0) 68%),
+        radial-gradient(ellipse 50% 45% at 78% 25%, rgba(100, 210, 255, 0.05) 0%, rgba(0, 0, 0, 0) 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .apple-exploded-section .apple-container {
+      position: relative;
+      z-index: 1;
+    }
+    .apple-exploded-section .apple-section-title {
+      text-wrap: balance;
+      color: #ffffff;
+    }
+    .apple-exploded-section .apple-section-desc {
+      color: #a1a1a6;
+    }
+
+    .exploded-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    /* Left 3D Stage Card */
+    .exploded-stage-card {
+      background: linear-gradient(160deg, rgba(18, 22, 32, 0.92) 0%, rgba(9, 11, 17, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      min-height: 580px;
+    }
+    .exploded-stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      color: #8e8e93;
+    }
+    .exploded-stage-title {
+      font-weight: 600;
+      color: #e5e5ea;
+      letter-spacing: -0.01em;
+    }
+    .exploded-stage-hint {
+      font-size: 12px;
+      color: #8e8e93;
+      white-space: nowrap;
+    }
+
+    .exploded-stage-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      overflow: visible;
+      padding: 24px;
+    }
+    .exploded-stage-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* Subtle architectural grid floor under the 3D stack */
+    .exploded-stage-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 35%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .exploded-3d-scene {
+      perspective: 1600px;
+      perspective-origin: 50% 48%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .exploded-3d-assembly {
+      position: relative;
+      width: 310px;
+      height: 210px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .exploded-floor-shadow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 30px;
+      background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.28) 0%, rgba(0, 0, 0, 0.72) 55%, transparent 78%);
+      transform: translateZ(-180px) scale(1.06);
+      filter: blur(22px);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Individual 3D Stack Plate */
+    .exploded-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition:
+        opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.22s ease,
+        box-shadow 0.28s ease;
+      will-change: transform, opacity;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Machined edge thickness rim on each layer */
+    .exploded-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translateZ(-4px);
+      background: rgba(10, 14, 22, 0.85);
+      pointer-events: none;
+    }
+
+    /* Distinct material finishes per layer */
+    .exploded-layer[data-layer="0"] {
+      background: linear-gradient(145deg, #1b1f2a 0%, #0e1118 100%);
+    }
+    .exploded-layer[data-layer="1"] {
+      background: linear-gradient(145deg, rgba(28, 34, 48, 0.94) 0%, rgba(14, 18, 28, 0.94) 100%);
+    }
+    .exploded-layer[data-layer="2"] {
+      background: linear-gradient(145deg, rgba(16, 36, 62, 0.92) 0%, rgba(10, 18, 32, 0.94) 100%);
+      border-color: rgba(41, 151, 255, 0.3);
+    }
+    .exploded-layer[data-layer="3"] {
+      background: linear-gradient(145deg, rgba(24, 28, 38, 0.88) 0%, rgba(12, 15, 22, 0.9) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .exploded-layer[data-layer="4"] {
+      background: linear-gradient(145deg, rgba(18, 48, 86, 0.84) 0%, rgba(9, 21, 40, 0.88) 100%);
+      border-color: rgba(100, 210, 255, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .exploded-layer:hover,
+    .exploded-layer:focus-visible {
+      border-color: rgba(100, 210, 255, 0.7);
+    }
+
+    .exploded-layer.is-active {
+      border-color: #2997ff;
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(41, 151, 255, 0.55),
+        0 0 34px rgba(41, 151, 255, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .exploded-layer.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .exploded-layer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .exploded-layer-index {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #64d2ff;
+      font-variant-numeric: tabular-nums;
+    }
+    .exploded-layer-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(245, 245, 247, 0.65);
+      text-transform: uppercase;
+    }
+    .exploded-layer-visual {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      margin: 6px 0;
+    }
+    .exploded-layer-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .exploded-layer-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .exploded-layer-spec {
+      font-size: 11px;
+      color: #a1a1a6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Callout leader pin sticking cleanly off the side edge */
+    .exploded-callout-pin {
+      position: absolute;
+      right: -76px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .exploded-stage-card.is-exploded .exploded-callout-pin {
+      opacity: 1;
+    }
+    .exploded-callout-line {
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+    .exploded-layer.is-active .exploded-callout-line {
+      width: 30px;
+      background: #2997ff;
+    }
+    .exploded-callout-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e5e5ea;
+      background: rgba(16, 20, 30, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s ease;
+    }
+    .exploded-layer.is-active .exploded-callout-num {
+      background: #0071e3;
+      border-color: #64d2ff;
+      color: #ffffff;
+    }
+
+    /* Controls Dock */
+    .exploded-controls-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      padding: 16px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .exploded-preset-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .exploded-preset-btn {
+      background: transparent;
+      border: none;
+      color: #a1a1a6;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease;
+      min-height: 32px;
+    }
+    .exploded-preset-btn:hover {
+      color: #ffffff;
+    }
+    .exploded-preset-btn.active {
+      background: #0071e3;
+      color: #ffffff;
+    }
+
+    .exploded-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 170px;
+      max-width: 260px;
+    }
+    .exploded-slider-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #a1a1a6;
+      white-space: nowrap;
+    }
+    .exploded-range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    .exploded-range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #0071e3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    .exploded-range-input::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    .exploded-range-input::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #0071e3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+    .exploded-depth-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f5f5f7;
+      min-width: 38px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .exploded-orbit-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e5e5ea;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      min-height: 36px;
+    }
+    .exploded-orbit-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    .exploded-orbit-btn.active {
+      background: rgba(41, 151, 255, 0.18);
+      border-color: rgba(41, 151, 255, 0.55);
+      color: #64d2ff;
+    }
+
+    /* Right Inspector Panel */
+    .exploded-inspector-panel {
+      background: linear-gradient(160deg, rgba(18, 22, 32, 0.88) 0%, rgba(11, 14, 20, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .exploded-layer-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .exploded-list-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: #a1a1a6;
+      font-family: inherit;
+      transition: background 0.18s ease, color 0.18s ease;
+      min-height: 44px;
+    }
+    .exploded-list-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+    }
+    .exploded-list-item.is-active {
+      background: rgba(41, 151, 255, 0.12);
+      color: #ffffff;
+    }
+    .exploded-list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .exploded-list-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64d2ff;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .exploded-list-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .exploded-list-discipline {
+      font-size: 12px;
+      color: #8e8e93;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .exploded-list-item.is-active .exploded-list-discipline {
+      color: #64d2ff;
+    }
+
+    /* Detail Readout Section (clean whitespace + hairline divider, no nested card box) */
+    .exploded-detail-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 4px;
+    }
+    .exploded-detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2997ff;
+      letter-spacing: 0.02em;
+    }
+    .exploded-detail-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0;
+    }
+    .exploded-detail-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #a1a1a6;
+      margin: 0;
+    }
+    .exploded-spec-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .exploded-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+    .exploded-spec-key {
+      color: #8e8e93;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .exploded-spec-val {
+      color: #f5f5f7;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .exploded-detail-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    @media (max-width: 960px) {
+      .exploded-layout-grid {
+        grid-template-columns: 1fr;
+      }
+      .exploded-stage-card {
+        min-height: 460px;
+      }
+      .exploded-stage-viewport {
+        min-height: 330px;
+      }
+      .exploded-3d-assembly {
+        width: 245px;
+        height: 168px;
+      }
+      .exploded-callout-pin {
+        right: -54px;
+      }
+      .exploded-callout-line {
+        width: 14px;
+      }
+    }
+    @media (max-width: 600px) {
+      .apple-exploded-section {
+        padding: 68px 16px;
+      }
+      .exploded-stage-viewport {
+        min-height: 290px;
+      }
+      .exploded-3d-assembly {
+        width: 215px;
+        height: 150px;
+      }
+      .exploded-layer {
+        padding: 12px 14px;
+        border-radius: 16px;
+      }
+      .exploded-layer::after {
+        border-radius: 16px;
+      }
+      .exploded-callout-pin {
+        display: none;
+      }
+      .exploded-controls-dock {
+        padding: 14px 16px;
+      }
+      .exploded-slider-wrap {
+        max-width: none;
+        order: 3;
+        flex-basis: 100%;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .exploded-layer,
+      .exploded-3d-assembly,
+      .exploded-floor-shadow {
+        transition: opacity 0.2s ease !important;
+      }
     }
   
     /* =========================================================
@@ -3159,13 +3971,31 @@
       border-top: 1px solid rgba(0, 0, 0, 0.06);
       border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
+    html[data-theme="light"] .apple-metrics-banner::before,
+    html.theme-light .apple-metrics-banner::before {
+      background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.07) 0%, rgba(245, 245, 247, 0) 70%);
+    }
     html[data-theme="light"] .apple-metric-value,
     html.theme-light .apple-metric-value {
       color: #1d1d1f !important;
     }
-    html[data-theme="light"] .apple-metric-label,
-    html.theme-light .apple-metric-label {
+    html[data-theme="light"] .apple-metric-item.counting .apple-metric-value,
+    html.theme-light .apple-metric-item.counting .apple-metric-value {
+      color: #0071e3 !important;
+      text-shadow: 0 0 20px rgba(0, 113, 227, 0.35);
+    }
+    html[data-theme="light"] .apple-metric-progress-track,
+    html.theme-light .apple-metric-progress-track {
+      background: rgba(0, 0, 0, 0.08);
+    }
+    html[data-theme="light"] .apple-metric-item p,
+    html.theme-light .apple-metric-item p {
       color: #6e6e73 !important;
+    }
+    html[data-theme="light"] .apple-metric-item:hover,
+    html.theme-light .apple-metric-item:hover {
+      background: rgba(0, 0, 0, 0.035);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     }
 
     /* Dark Sections Adaptation in Light Mode */
@@ -3187,6 +4017,213 @@
     html[data-theme="light"] .apple-section-dark p,
     html.theme-light .apple-section-dark p {
       color: #515154;
+    }
+
+    /* Exploded View Section in Light Mode */
+    html[data-theme="light"] .apple-exploded-section,
+    html.theme-light .apple-exploded-section {
+      background: #f5f5f7;
+      color: #1d1d1f;
+      border-top-color: rgba(0, 0, 0, 0.06);
+      border-bottom-color: rgba(0, 0, 0, 0.06);
+    }
+    html[data-theme="light"] .apple-exploded-section::before,
+    html.theme-light .apple-exploded-section::before {
+      background:
+        radial-gradient(ellipse 70% 50% at 32% 52%, rgba(0, 113, 227, 0.07) 0%, rgba(245, 245, 247, 0) 68%),
+        radial-gradient(ellipse 50% 45% at 78% 25%, rgba(0, 113, 227, 0.04) 0%, rgba(245, 245, 247, 0) 65%);
+    }
+    html[data-theme="light"] .apple-exploded-section .apple-section-title,
+    html.theme-light .apple-exploded-section .apple-section-title {
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .apple-exploded-section .apple-section-desc,
+    html.theme-light .apple-exploded-section .apple-section-desc {
+      color: #6e6e73;
+    }
+    html[data-theme="light"] .exploded-stage-card,
+    html.theme-light .exploded-stage-card,
+    html[data-theme="light"] .exploded-inspector-panel,
+    html.theme-light .exploded-inspector-panel {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
+    html[data-theme="light"] .exploded-stage-topbar,
+    html.theme-light .exploded-stage-topbar {
+      border-bottom-color: rgba(0, 0, 0, 0.06);
+      color: #6e6e73;
+    }
+    html[data-theme="light"] .exploded-stage-title,
+    html.theme-light .exploded-stage-title {
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .exploded-stage-grid-bg,
+    html.theme-light .exploded-stage-grid-bg {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+    }
+    html[data-theme="light"] .exploded-floor-shadow,
+    html.theme-light .exploded-floor-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.16) 0%, rgba(0, 0, 0, 0.14) 55%, transparent 78%);
+    }
+    html[data-theme="light"] .exploded-layer,
+    html.theme-light .exploded-layer {
+      border-color: rgba(0, 0, 0, 0.12);
+      box-shadow:
+        0 18px 36px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    html[data-theme="light"] .exploded-layer::after,
+    html.theme-light .exploded-layer::after {
+      background: rgba(210, 215, 224, 0.9);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+    html[data-theme="light"] .exploded-layer[data-layer="0"],
+    html.theme-light .exploded-layer[data-layer="0"] {
+      background: linear-gradient(145deg, #e5e7eb 0%, #d1d5db 100%);
+    }
+    html[data-theme="light"] .exploded-layer[data-layer="1"],
+    html.theme-light .exploded-layer[data-layer="1"] {
+      background: linear-gradient(145deg, rgba(248, 250, 252, 0.95) 0%, rgba(226, 232, 240, 0.95) 100%);
+    }
+    html[data-theme="light"] .exploded-layer[data-layer="2"],
+    html.theme-light .exploded-layer[data-layer="2"] {
+      background: linear-gradient(145deg, rgba(235, 245, 255, 0.94) 0%, rgba(214, 233, 255, 0.95) 100%);
+      border-color: rgba(0, 113, 227, 0.35);
+    }
+    html[data-theme="light"] .exploded-layer[data-layer="3"],
+    html.theme-light .exploded-layer[data-layer="3"] {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.92) 100%);
+    }
+    html[data-theme="light"] .exploded-layer[data-layer="4"],
+    html.theme-light .exploded-layer[data-layer="4"] {
+      background: linear-gradient(145deg, rgba(239, 246, 255, 0.86) 0%, rgba(219, 234, 254, 0.9) 100%);
+      border-color: rgba(0, 113, 227, 0.45);
+    }
+    html[data-theme="light"] .exploded-layer-index,
+    html.theme-light .exploded-layer-index {
+      color: #0071e3;
+    }
+    html[data-theme="light"] .exploded-layer-tag,
+    html.theme-light .exploded-layer-tag {
+      color: #6e6e73;
+    }
+    html[data-theme="light"] .exploded-layer-name,
+    html.theme-light .exploded-layer-name {
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .exploded-layer-spec,
+    html.theme-light .exploded-layer-spec {
+      color: #515154;
+    }
+    html[data-theme="light"] .exploded-layer-visual svg,
+    html.theme-light .exploded-layer-visual svg {
+      color: #0071e3;
+    }
+    html[data-theme="light"] .exploded-callout-line,
+    html.theme-light .exploded-callout-line {
+      background: rgba(0, 0, 0, 0.25);
+    }
+    html[data-theme="light"] .exploded-callout-num,
+    html.theme-light .exploded-callout-num {
+      background: #ffffff;
+      color: #1d1d1f;
+      border-color: rgba(0, 0, 0, 0.16);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    html[data-theme="light"] .exploded-controls-dock,
+    html.theme-light .exploded-controls-dock {
+      background: #fafafa;
+      border-top-color: rgba(0, 0, 0, 0.06);
+    }
+    html[data-theme="light"] .exploded-preset-group,
+    html.theme-light .exploded-preset-group {
+      background: rgba(0, 0, 0, 0.05);
+      border-color: rgba(0, 0, 0, 0.06);
+    }
+    html[data-theme="light"] .exploded-preset-btn,
+    html.theme-light .exploded-preset-btn {
+      color: #515154;
+    }
+    html[data-theme="light"] .exploded-preset-btn.active,
+    html.theme-light .exploded-preset-btn.active {
+      background: #0071e3;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .exploded-slider-label,
+    html.theme-light .exploded-slider-label {
+      color: #515154;
+    }
+    html[data-theme="light"] .exploded-range-input,
+    html.theme-light .exploded-range-input {
+      background: rgba(0, 0, 0, 0.14);
+    }
+    html[data-theme="light"] .exploded-depth-value,
+    html.theme-light .exploded-depth-value {
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .exploded-orbit-btn,
+    html.theme-light .exploded-orbit-btn {
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.12);
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .exploded-orbit-btn.active,
+    html.theme-light .exploded-orbit-btn.active {
+      background: rgba(0, 113, 227, 0.1);
+      border-color: #0071e3;
+      color: #0071e3;
+    }
+    html[data-theme="light"] .exploded-layer-list,
+    html.theme-light .exploded-layer-list {
+      border-top-color: rgba(0, 0, 0, 0.08);
+    }
+    html[data-theme="light"] .exploded-list-item,
+    html.theme-light .exploded-list-item {
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+      color: #515154;
+    }
+    html[data-theme="light"] .exploded-list-item:hover,
+    html.theme-light .exploded-list-item:hover {
+      background: rgba(0, 0, 0, 0.03);
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .exploded-list-item.is-active,
+    html.theme-light .exploded-list-item.is-active {
+      background: rgba(0, 113, 227, 0.08);
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .exploded-list-num,
+    html.theme-light .exploded-list-num,
+    html[data-theme="light"] .exploded-list-item.is-active .exploded-list-discipline,
+    html.theme-light .exploded-list-item.is-active .exploded-list-discipline {
+      color: #0071e3;
+    }
+    html[data-theme="light"] .exploded-detail-title,
+    html.theme-light .exploded-detail-title {
+      color: #1d1d1f;
+    }
+    html[data-theme="light"] .exploded-detail-desc,
+    html.theme-light .exploded-detail-desc {
+      color: #515154;
+    }
+    html[data-theme="light"] .exploded-spec-rows,
+    html.theme-light .exploded-spec-rows {
+      border-top-color: rgba(0, 0, 0, 0.08);
+    }
+    html[data-theme="light"] .exploded-spec-row,
+    html.theme-light .exploded-spec-row {
+      border-bottom-color: rgba(0, 0, 0, 0.06);
+    }
+    html[data-theme="light"] .exploded-spec-key,
+    html.theme-light .exploded-spec-key {
+      color: #6e6e73;
+    }
+    html[data-theme="light"] .exploded-spec-val,
+    html.theme-light .exploded-spec-val {
+      color: #1d1d1f;
     }
 
     /* Cards with hardcoded dark backgrounds adapt cleanly */
@@ -3784,6 +4821,276 @@
         </div>
       </div>
 
+      <!-- 2B. CREATIVE 3D EXPLODED VIEW (Brand Architecture Stack) -->
+      <section id="section-exploded-view" class="apple-exploded-section reveal-on-scroll" aria-label="Interactive Brand Architecture Exploded View">
+        <div class="apple-container">
+          <div class="apple-section-header">
+            <div class="apple-section-eyebrow">System Architecture</div>
+            <h2 class="apple-section-title">Every Brand, Engineered in Layers.</h2>
+            <p class="apple-section-desc">
+              Drag to orbit in 3D, scrub the explosion depth, or select any plate to inspect how strategy, identity, web engineering, 4K cinema, and paid acquisition lock together.
+            </p>
+          </div>
+
+          <div class="exploded-layout-grid">
+            <!-- Interactive 3D Isometric Stage -->
+            <div class="exploded-stage-card is-exploded" id="explodedStageCard">
+              <div class="exploded-stage-topbar">
+                <span class="exploded-stage-title">Vigorish Brand Stack</span>
+                <span class="exploded-stage-hint">Drag to rotate &middot; Click any layer to inspect</span>
+              </div>
+
+              <div class="exploded-stage-viewport" id="explodedViewport" aria-label="Interactive 3D Exploded Brand Stack">
+                <div class="exploded-stage-grid-bg" aria-hidden="true"></div>
+
+                <div class="exploded-3d-scene">
+                  <div class="exploded-3d-assembly" id="explodedAssembly">
+                    <div class="exploded-floor-shadow" id="explodedFloorShadow" aria-hidden="true"></div>
+
+                    <!-- Layer 01: Base Strategy Chassis -->
+                    <button type="button" class="exploded-layer" data-layer="0" aria-label="Inspect Layer 01: Commercial Strategy Chassis" onclick="selectExplodedLayer(0)">
+                      <div class="exploded-layer-header">
+                        <span class="exploded-layer-index">01</span>
+                        <span class="exploded-layer-tag">Foundation</span>
+                      </div>
+                      <div class="exploded-layer-visual">
+                        <svg width="160" height="72" viewBox="0 0 160 72" fill="none" stroke="currentColor" stroke-width="1.25" style="color: #64d2ff; opacity: 0.72;">
+                          <rect x="8" y="8" width="144" height="56" rx="8" stroke-dasharray="4 3" opacity="0.5"/>
+                          <line x1="8" y1="36" x2="152" y2="36" opacity="0.35"/>
+                          <line x1="80" y1="8" x2="80" y2="64" opacity="0.35"/>
+                          <circle cx="80" cy="36" r="16" opacity="0.7"/>
+                          <circle cx="80" cy="36" r="4" fill="currentColor"/>
+                          <circle cx="32" cy="22" r="2.5" fill="currentColor"/>
+                          <circle cx="128" cy="50" r="2.5" fill="currentColor"/>
+                        </svg>
+                      </div>
+                      <div class="exploded-layer-footer">
+                        <span class="exploded-layer-name">Commercial Strategy</span>
+                        <span class="exploded-layer-spec">Discovery &middot; Offer</span>
+                      </div>
+                      <span class="exploded-callout-pin" aria-hidden="true">
+                        <span class="exploded-callout-line"></span>
+                        <span class="exploded-callout-num">01</span>
+                      </span>
+                    </button>
+
+                    <!-- Layer 02: Identity & Print Core -->
+                    <button type="button" class="exploded-layer" data-layer="1" aria-label="Inspect Layer 02: Brand Identity and Print System" onclick="selectExplodedLayer(1)">
+                      <div class="exploded-layer-header">
+                        <span class="exploded-layer-index">02</span>
+                        <span class="exploded-layer-tag">Identity</span>
+                      </div>
+                      <div class="exploded-layer-visual">
+                        <svg width="160" height="72" viewBox="0 0 160 72" fill="none" stroke="currentColor" stroke-width="1.25" style="color: #a5d8ff; opacity: 0.85;">
+                          <rect x="24" y="10" width="52" height="52" rx="6" opacity="0.5"/>
+                          <circle cx="50" cy="36" r="18" opacity="0.85"/>
+                          <path d="M92 18 H138 M92 30 H128 M92 42 H134 M92 54 H118" stroke-linecap="round" opacity="0.7"/>
+                          <path d="M20 10 L20 4 M20 10 L14 10 M140 62 L140 68 M140 62 L146 62" opacity="0.6"/>
+                        </svg>
+                      </div>
+                      <div class="exploded-layer-footer">
+                        <span class="exploded-layer-name">Brand Identity &amp; Print</span>
+                        <span class="exploded-layer-spec">Vector &middot; 300 DPI</span>
+                      </div>
+                      <span class="exploded-callout-pin" aria-hidden="true">
+                        <span class="exploded-callout-line"></span>
+                        <span class="exploded-callout-num">02</span>
+                      </span>
+                    </button>
+
+                    <!-- Layer 03: Digital Web Architecture -->
+                    <button type="button" class="exploded-layer" data-layer="2" aria-label="Inspect Layer 03: Digital Web Architecture" onclick="selectExplodedLayer(2)">
+                      <div class="exploded-layer-header">
+                        <span class="exploded-layer-index">03</span>
+                        <span class="exploded-layer-tag">Architecture</span>
+                      </div>
+                      <div class="exploded-layer-visual">
+                        <svg width="160" height="72" viewBox="0 0 160 72" fill="none" stroke="currentColor" stroke-width="1.3" style="color: #2997ff; opacity: 0.92;">
+                          <rect x="16" y="10" width="128" height="52" rx="7" opacity="0.6"/>
+                          <path d="M16 22 H144" opacity="0.45"/>
+                          <circle cx="26" cy="16" r="1.8" fill="currentColor"/>
+                          <circle cx="33" cy="16" r="1.8" fill="currentColor"/>
+                          <circle cx="40" cy="16" r="1.8" fill="currentColor"/>
+                          <rect x="26" y="30" width="44" height="22" rx="3" opacity="0.75"/>
+                          <path d="M80 34 H132 M80 42 H120 M80 50 H110" stroke-linecap="round" opacity="0.75"/>
+                        </svg>
+                      </div>
+                      <div class="exploded-layer-footer">
+                        <span class="exploded-layer-name">Web &amp; Cloud Platform</span>
+                        <span class="exploded-layer-spec">TLS 1.3 &middot; &lt;1.0s</span>
+                      </div>
+                      <span class="exploded-callout-pin" aria-hidden="true">
+                        <span class="exploded-callout-line"></span>
+                        <span class="exploded-callout-num">03</span>
+                      </span>
+                    </button>
+
+                    <!-- Layer 04: 4K Cinema & Optics -->
+                    <button type="button" class="exploded-layer" data-layer="3" aria-label="Inspect Layer 04: Motion and 4K Cinema Production" onclick="selectExplodedLayer(3)">
+                      <div class="exploded-layer-header">
+                        <span class="exploded-layer-index">04</span>
+                        <span class="exploded-layer-tag">Production</span>
+                      </div>
+                      <div class="exploded-layer-visual">
+                        <svg width="160" height="72" viewBox="0 0 160 72" fill="none" stroke="currentColor" stroke-width="1.3" style="color: #64d2ff; opacity: 0.9;">
+                          <circle cx="54" cy="36" r="22" opacity="0.65"/>
+                          <circle cx="54" cy="36" r="13" opacity="0.9"/>
+                          <circle cx="54" cy="36" r="4" fill="currentColor"/>
+                          <path d="M90 50 C102 50, 108 20, 122 22 C134 24, 136 44, 148 36" stroke-width="1.6" stroke-linecap="round"/>
+                          <line x1="90" y1="54" x2="148" y2="54" opacity="0.35"/>
+                        </svg>
+                      </div>
+                      <div class="exploded-layer-footer">
+                        <span class="exploded-layer-name">4K Cinema &amp; Reels</span>
+                        <span class="exploded-layer-spec">10-Bit &middot; S-Log3</span>
+                      </div>
+                      <span class="exploded-callout-pin" aria-hidden="true">
+                        <span class="exploded-callout-line"></span>
+                        <span class="exploded-callout-num">04</span>
+                      </span>
+                    </button>
+
+                    <!-- Layer 05: Performance & Conversion Surface -->
+                    <button type="button" class="exploded-layer is-active" data-layer="4" aria-label="Inspect Layer 05: Performance Ads and Conversion" onclick="selectExplodedLayer(4)">
+                      <div class="exploded-layer-header">
+                        <span class="exploded-layer-index">05</span>
+                        <span class="exploded-layer-tag">Conversion</span>
+                      </div>
+                      <div class="exploded-layer-visual">
+                        <svg width="160" height="72" viewBox="0 0 160 72" fill="none" stroke="currentColor" stroke-width="1.5" style="color: #64d2ff;">
+                          <path d="M18 56 L48 44 L76 48 L108 24 L142 14" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M18 56 L48 44 L76 48 L108 24 L142 14 L142 60 L18 60 Z" fill="currentColor" opacity="0.12" stroke="none"/>
+                          <circle cx="142" cy="14" r="3.5" fill="currentColor"/>
+                          <circle cx="108" cy="24" r="2.5" fill="currentColor"/>
+                          <circle cx="76" cy="48" r="2.5" fill="currentColor"/>
+                        </svg>
+                      </div>
+                      <div class="exploded-layer-footer">
+                        <span class="exploded-layer-name">Paid Acquisition &amp; ROI</span>
+                        <span class="exploded-layer-spec">+340% Lift</span>
+                      </div>
+                      <span class="exploded-callout-pin" aria-hidden="true">
+                        <span class="exploded-callout-line"></span>
+                        <span class="exploded-callout-num">05</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Depth & Orbit Controls -->
+              <div class="exploded-controls-dock">
+                <div class="exploded-preset-group" role="group" aria-label="Explosion depth presets">
+                  <button type="button" class="exploded-preset-btn" data-preset="0" onclick="setExplosionPreset(0, this)">Assemble</button>
+                  <button type="button" class="exploded-preset-btn" data-preset="55" onclick="setExplosionPreset(55, this)">Split</button>
+                  <button type="button" class="exploded-preset-btn active" data-preset="100" onclick="setExplosionPreset(100, this)">Explode</button>
+                </div>
+
+                <div class="exploded-slider-wrap">
+                  <label for="explodedDepthSlider" class="exploded-slider-label">Depth</label>
+                  <input
+                    id="explodedDepthSlider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="85"
+                    class="exploded-range-input"
+                    aria-label="Adjust exploded view separation depth"
+                    oninput="handleExplosionSlider(this.value)"
+                  />
+                  <span class="exploded-depth-value" id="explodedDepthReadout">85%</span>
+                </div>
+
+                <button type="button" class="exploded-orbit-btn active" id="explodedOrbitBtn" aria-pressed="true" onclick="toggleExplodedOrbit()">
+                  Auto-Orbit
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Companion Layer Inspector -->
+            <div class="exploded-inspector-panel">
+              <div>
+                <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2997ff; margin-bottom: 12px;">
+                  Layer Breakdown
+                </div>
+                <div class="exploded-layer-list" role="tablist" aria-label="Select brand stack layer">
+                  <button type="button" class="exploded-list-item is-active" data-layer-btn="4" role="tab" aria-selected="true" onclick="selectExplodedLayer(4)">
+                    <span class="exploded-list-left">
+                      <span class="exploded-list-num">05</span>
+                      <span class="exploded-list-title">Paid Acquisition &amp; ROI</span>
+                    </span>
+                    <span class="exploded-list-discipline">Conversion</span>
+                  </button>
+                  <button type="button" class="exploded-list-item" data-layer-btn="3" role="tab" aria-selected="false" onclick="selectExplodedLayer(3)">
+                    <span class="exploded-list-left">
+                      <span class="exploded-list-num">04</span>
+                      <span class="exploded-list-title">4K Cinema &amp; Reels</span>
+                    </span>
+                    <span class="exploded-list-discipline">Production</span>
+                  </button>
+                  <button type="button" class="exploded-list-item" data-layer-btn="2" role="tab" aria-selected="false" onclick="selectExplodedLayer(2)">
+                    <span class="exploded-list-left">
+                      <span class="exploded-list-num">03</span>
+                      <span class="exploded-list-title">Web &amp; Cloud Platform</span>
+                    </span>
+                    <span class="exploded-list-discipline">Architecture</span>
+                  </button>
+                  <button type="button" class="exploded-list-item" data-layer-btn="1" role="tab" aria-selected="false" onclick="selectExplodedLayer(1)">
+                    <span class="exploded-list-left">
+                      <span class="exploded-list-num">02</span>
+                      <span class="exploded-list-title">Brand Identity &amp; Print</span>
+                    </span>
+                    <span class="exploded-list-discipline">Identity</span>
+                  </button>
+                  <button type="button" class="exploded-list-item" data-layer-btn="0" role="tab" aria-selected="false" onclick="selectExplodedLayer(0)">
+                    <span class="exploded-list-left">
+                      <span class="exploded-list-num">01</span>
+                      <span class="exploded-list-title">Commercial Strategy</span>
+                    </span>
+                    <span class="exploded-list-discipline">Foundation</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selected Layer Detail Readout -->
+              <div class="exploded-detail-panel" id="explodedDetailPanel" aria-live="polite">
+                <div class="exploded-detail-meta">
+                  <span id="explodedDetailIndex">05</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span id="explodedDetailTag">Conversion &amp; Growth</span>
+                </div>
+                <h3 class="exploded-detail-title" id="explodedDetailTitle">Paid Acquisition &amp; ROI</h3>
+                <p class="exploded-detail-desc" id="explodedDetailDesc">
+                  Precision Meta and Google ad campaigns built around concrete conversion pathways — turning attention directly into WhatsApp inquiries, booked calls, and measurable pipeline growth.
+                </p>
+
+                <div class="exploded-spec-rows" id="explodedSpecRows">
+                  <div class="exploded-spec-row">
+                    <span class="exploded-spec-key">Channels</span>
+                    <span class="exploded-spec-val">Meta Ads &middot; Instagram &middot; Google</span>
+                  </div>
+                  <div class="exploded-spec-row">
+                    <span class="exploded-spec-key">Entry Budget</span>
+                    <span class="exploded-spec-val">From K450 / Campaign</span>
+                  </div>
+                  <div class="exploded-spec-row">
+                    <span class="exploded-spec-key">Lead Routing</span>
+                    <span class="exploded-spec-val">Instant WhatsApp &amp; CRM Relay</span>
+                  </div>
+                </div>
+
+                <div class="exploded-detail-actions">
+                  <button type="button" class="btn-apple-pill" id="explodedActionBtn" style="font-size: 13.5px; padding: 9px 20px;" onclick="inspectActiveExplodedService()">
+                    Explore This Capability
+                  </button>
+                  <a href="#/contact" class="apple-link-cta" style="font-size: 13.5px;" onclick="navigateTo('/contact'); return false;">Request Custom Spec &gt;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 3. CURATED CASE STUDIES (Apple Keynote Style) -->
       <div class="apple-section-dark">
         <div class="apple-container">
@@ -3967,38 +5274,74 @@
             <button type="button" class="apple-faq-filter-btn" role="tab" aria-selected="false" onclick="filterFaqCategory('standards', this, 'section-faq')">Production Standards</button>
           </div>
 
-          <!-- Search Bar -->
+          <!-- Search Bar & Filter by Category Row -->
           <div class="apple-faq-search-wrapper">
-            <span class="apple-faq-search-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </span>
-            <input
-              type="text"
-              class="apple-faq-search-input"
-              placeholder="Search questions (e.g. pricing, timelines, hosting, camera gear, Lusaka)..."
-              oninput="searchFaq(this, 'section-faq')"
-              onkeydown="if(event.key === 'Escape') clearFaqSearch(this.parentElement.querySelector('.apple-faq-search-clear'), 'section-faq')"
-              aria-label="Search frequently asked questions"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <div class="apple-faq-search-actions">
-              <span class="apple-faq-search-count" aria-live="polite"></span>
-              <button
-                type="button"
-                class="apple-faq-search-clear"
-                onclick="clearFaqSearch(this, 'section-faq')"
-                aria-label="Clear search query"
-                title="Clear search (Esc)"
-              >
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                  <line x1="2" y1="2" x2="10" y2="10"></line>
-                  <line x1="10" y1="2" x2="2" y2="10"></line>
+            <div class="apple-faq-search-box">
+              <span class="apple-faq-search-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-              </button>
+              </span>
+              <input
+                type="text"
+                class="apple-faq-search-input"
+                placeholder="Search questions (e.g. pricing, timelines, hosting, camera gear, Lusaka)..."
+                oninput="searchFaq(this, 'section-faq')"
+                onkeydown="if(event.key === 'Escape') clearFaqSearch(this.closest('.apple-faq-search-wrapper').querySelector('.apple-faq-search-clear'), 'section-faq')"
+                aria-label="Search frequently asked questions"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <div class="apple-faq-search-actions">
+                <span class="apple-faq-search-count" aria-live="polite"></span>
+                <button
+                  type="button"
+                  class="apple-faq-search-clear"
+                  onclick="clearFaqSearch(this, 'section-faq')"
+                  aria-label="Clear search query"
+                  title="Clear search (Esc)"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="2" y1="2" x2="10" y2="10"></line>
+                    <line x1="10" y1="2" x2="2" y2="10"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 'Filter by' category buttons -->
+            <div class="apple-faq-filter-by-row" role="region" aria-label="Filter FAQ by Category Tag">
+              <span class="apple-faq-filter-by-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                Filter by:
+              </span>
+              <div class="apple-faq-filter-by-chips" role="tablist" aria-label="Filter FAQ cards by category tag">
+                <button type="button" class="apple-faq-tag-chip active" data-cat="all" role="tab" aria-selected="true" onclick="filterFaqCategory('all', this, 'section-faq')">All</button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="pricing" role="tab" aria-selected="false" onclick="filterFaqCategory('pricing', this, 'section-faq')">
+                  <span class="chip-dot"></span>Pricing
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="technical" role="tab" aria-selected="false" onclick="filterFaqCategory('technical', this, 'section-faq')">
+                  <span class="chip-dot"></span>Technical
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="general" role="tab" aria-selected="false" onclick="filterFaqCategory('general', this, 'section-faq')">
+                  <span class="chip-dot"></span>General
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="services" role="tab" aria-selected="false" onclick="filterFaqCategory('services', this, 'section-faq')">
+                  <span class="chip-dot"></span>Services
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="timelines" role="tab" aria-selected="false" onclick="filterFaqCategory('timelines', this, 'section-faq')">
+                  <span class="chip-dot"></span>Timelines
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="web" role="tab" aria-selected="false" onclick="filterFaqCategory('web', this, 'section-faq')">
+                  <span class="chip-dot"></span>Web &amp; Hosting
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="standards" role="tab" aria-selected="false" onclick="filterFaqCategory('standards', this, 'section-faq')">
+                  <span class="chip-dot"></span>Standards
+                </button>
+              </div>
             </div>
           </div>
 
@@ -4385,7 +5728,7 @@
                       <li><strong>Start a Project Brief:</strong> Complete our structured online brief form to share your objectives and timeline.</li>
                       <li><strong>Direct WhatsApp:</strong> Send a quick message to our creative leadership directly at <strong>+260 97 989 4567</strong> for immediate responses.</li>
                       <li><strong>AI Live Support Assistant:</strong> Click the floating blue studio assistant in the lower right corner for instant answers and guided quote generation 24/7.</li>
-                      <li><strong>Studio Email:</strong> Forward formal tender documents or RFPs to <strong>mediavigorish@gmail.com</strong>.</li>
+                      <li><strong>Studio Email:</strong> Forward formal tender documents or RFPs to <strong>info@mediavigorish.com</strong>.</li>
                       <li><strong>Studio Hours:</strong> Monday – Friday: 08:30 – 17:30 CAT. Retainer clients receive dedicated emergency weekend coverage.</li>
                     </ul>
                     <div class="apple-faq-actions">
@@ -6367,7 +7710,7 @@
             <div class="apple-configurator-box" style="padding: 22px 18px; text-align: center;">
               <div style="font-size: 26px; margin-bottom: 6px;">✉️</div>
               <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;">Email Inquiries</div>
-              <a href="mailto:mediavigorish@gmail.com" style="color: var(--apple-blue); text-decoration: none; font-size: 12.5px; font-weight: 600;">mediavigorish@gmail.com</a>
+              <a href="mailto:info@mediavigorish.com" style="color: var(--apple-blue); text-decoration: none; font-size: 12.5px; font-weight: 600;">info@mediavigorish.com</a>
             </div>
           </div>
 
@@ -6458,38 +7801,74 @@
             <button type="button" class="apple-faq-filter-btn" role="tab" aria-selected="false" onclick="filterFaqCategory('standards', this, 'page-faq')">Production Standards</button>
           </div>
 
-          <!-- Search Bar -->
+          <!-- Search Bar & Filter by Category Row -->
           <div class="apple-faq-search-wrapper">
-            <span class="apple-faq-search-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </span>
-            <input
-              type="text"
-              class="apple-faq-search-input"
-              placeholder="Search questions (e.g. pricing, timelines, hosting, camera gear, Lusaka)..."
-              oninput="searchFaq(this, 'page-faq')"
-              onkeydown="if(event.key === 'Escape') clearFaqSearch(this.parentElement.querySelector('.apple-faq-search-clear'), 'page-faq')"
-              aria-label="Search frequently asked questions"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <div class="apple-faq-search-actions">
-              <span class="apple-faq-search-count" aria-live="polite"></span>
-              <button
-                type="button"
-                class="apple-faq-search-clear"
-                onclick="clearFaqSearch(this, 'page-faq')"
-                aria-label="Clear search query"
-                title="Clear search (Esc)"
-              >
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                  <line x1="2" y1="2" x2="10" y2="10"></line>
-                  <line x1="10" y1="2" x2="2" y2="10"></line>
+            <div class="apple-faq-search-box">
+              <span class="apple-faq-search-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-              </button>
+              </span>
+              <input
+                type="text"
+                class="apple-faq-search-input"
+                placeholder="Search questions (e.g. pricing, timelines, hosting, camera gear, Lusaka)..."
+                oninput="searchFaq(this, 'page-faq')"
+                onkeydown="if(event.key === 'Escape') clearFaqSearch(this.closest('.apple-faq-search-wrapper').querySelector('.apple-faq-search-clear'), 'page-faq')"
+                aria-label="Search frequently asked questions"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <div class="apple-faq-search-actions">
+                <span class="apple-faq-search-count" aria-live="polite"></span>
+                <button
+                  type="button"
+                  class="apple-faq-search-clear"
+                  onclick="clearFaqSearch(this, 'page-faq')"
+                  aria-label="Clear search query"
+                  title="Clear search (Esc)"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="2" y1="2" x2="10" y2="10"></line>
+                    <line x1="10" y1="2" x2="2" y2="10"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 'Filter by' category buttons -->
+            <div class="apple-faq-filter-by-row" role="region" aria-label="Filter FAQ by Category Tag">
+              <span class="apple-faq-filter-by-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                Filter by:
+              </span>
+              <div class="apple-faq-filter-by-chips" role="tablist" aria-label="Filter FAQ cards by category tag">
+                <button type="button" class="apple-faq-tag-chip active" data-cat="all" role="tab" aria-selected="true" onclick="filterFaqCategory('all', this, 'page-faq')">All</button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="pricing" role="tab" aria-selected="false" onclick="filterFaqCategory('pricing', this, 'page-faq')">
+                  <span class="chip-dot"></span>Pricing
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="technical" role="tab" aria-selected="false" onclick="filterFaqCategory('technical', this, 'page-faq')">
+                  <span class="chip-dot"></span>Technical
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="general" role="tab" aria-selected="false" onclick="filterFaqCategory('general', this, 'page-faq')">
+                  <span class="chip-dot"></span>General
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="services" role="tab" aria-selected="false" onclick="filterFaqCategory('services', this, 'page-faq')">
+                  <span class="chip-dot"></span>Services
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="timelines" role="tab" aria-selected="false" onclick="filterFaqCategory('timelines', this, 'page-faq')">
+                  <span class="chip-dot"></span>Timelines
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="web" role="tab" aria-selected="false" onclick="filterFaqCategory('web', this, 'page-faq')">
+                  <span class="chip-dot"></span>Web &amp; Hosting
+                </button>
+                <button type="button" class="apple-faq-tag-chip" data-cat="standards" role="tab" aria-selected="false" onclick="filterFaqCategory('standards', this, 'page-faq')">
+                  <span class="chip-dot"></span>Standards
+                </button>
+              </div>
             </div>
           </div>
 
@@ -6876,7 +8255,7 @@
                       <li><strong>Start a Project Brief:</strong> Complete our structured online brief form to share your objectives and timeline.</li>
                       <li><strong>Direct WhatsApp:</strong> Send a quick message to our creative leadership directly at <strong>+260 97 989 4567</strong> for immediate responses.</li>
                       <li><strong>AI Live Support Assistant:</strong> Click the floating blue studio assistant in the lower right corner for instant answers and guided quote generation 24/7.</li>
-                      <li><strong>Studio Email:</strong> Forward formal tender documents or RFPs to <strong>mediavigorish@gmail.com</strong>.</li>
+                      <li><strong>Studio Email:</strong> Forward formal tender documents or RFPs to <strong>info@mediavigorish.com</strong>.</li>
                       <li><strong>Studio Hours:</strong> Monday – Friday: 08:30 – 17:30 CAT. Retainer clients receive dedicated emergency weekend coverage.</li>
                     </ul>
                     <div class="apple-faq-actions">
@@ -7038,7 +8417,7 @@
       <div class="apple-final-cta-actions">
         <a href="#/contact" class="btn-apple-pill" style="font-size: 16px; padding: 14px 34px;" onclick="navigateTo('/contact'); return false;">Start Your Project</a>
         <a href="https://wa.me/260979894567" target="_blank" rel="noopener" class="btn-apple-secondary" style="font-size: 15px; padding: 14px 28px;">Direct WhatsApp: +260 97 989 4567</a>
-        <a href="mailto:mediavigorish@gmail.com" class="apple-link-cta" style="font-size: 15px; color: #2997ff;">Email Studio Direct &gt;</a>
+        <a href="mailto:info@mediavigorish.com" class="apple-link-cta" style="font-size: 15px; color: #2997ff;">Email Studio Direct &gt;</a>
       </div>
     </div>
   </section>
@@ -7107,7 +8486,7 @@
           <ul>
             <li>Chibuluma Road, New Kasama, Lusaka, Zambia</li>
             <li>+260 97 989 4567</li>
-            <li>mediavigorish@gmail.com</li>
+            <li>info@mediavigorish.com</li>
             <li>Mon–Fri: 08:30 – 17:30 CAT</li>
           </ul>
         </div>
@@ -7446,21 +8825,97 @@
       }
     }
 
+    /**
+     * Relevance Scoring Algorithm for FAQ Search:
+     * Questions with matches in the title receive substantially higher weight
+     * than those that only match in the answer body or metadata tags.
+     */
+    function calculateFaqScore(card, query, terms) {
+      const qText = (card.querySelector('.apple-faq-question')?.textContent || '').toLowerCase();
+      const bodyText = (card.querySelector('.apple-faq-body')?.textContent || '').toLowerCase();
+      const metaText = (card.querySelector('.apple-faq-meta')?.textContent || '').toLowerCase();
+      const catText = (card.getAttribute('data-category') || '').toLowerCase();
+
+      let score = 0;
+      let titleHits = 0;
+      let bodyHits = 0;
+
+      // 1. Exact full query phrase match weighting
+      if (query.length >= 2) {
+        if (qText.includes(query)) {
+          score += 120; // Dominant boost for exact query in question title
+          titleHits++;
+        }
+        if (metaText.includes(query) || catText.includes(query)) {
+          score += 35;
+        }
+        if (bodyText.includes(query)) {
+          score += 15;
+          bodyHits++;
+        }
+      }
+
+      // 2. Individual search token weighting
+      terms.forEach(term => {
+        // Question Title Matches (Primary Relevance Tier)
+        if (qText.includes(term)) {
+          titleHits++;
+          score += 50;
+
+          // Whole word boundary bonus in title (+20)
+          const wordBoundary = new RegExp('(?:^|\\W)' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|\\W)', 'i');
+          if (wordBoundary.test(qText)) {
+            score += 20;
+          }
+          // Starts with term bonus (+15)
+          if (qText.startsWith(term)) {
+            score += 15;
+          }
+        }
+
+        // Category / Meta Tag Matches (Secondary Relevance Tier)
+        if (metaText.includes(term) || catText.includes(term)) {
+          score += 25;
+        }
+
+        // Answer / Body Text Matches (Base Tier - strictly lower weight than title)
+        if (bodyText.includes(term)) {
+          bodyHits++;
+          score += 8;
+
+          // Frequency in answer text (capped at +10 so body matches cannot overtake title matches)
+          const occurrences = (bodyText.split(term).length - 1);
+          score += Math.min(occurrences - 1, 5) * 2;
+        }
+      });
+
+      return {
+        score,
+        hasTitleMatch: titleHits > 0,
+        titleHits,
+        bodyHits
+      };
+    }
+
     function filterFaqCategory(category, btn, containerId) {
       const section = containerId ? document.getElementById(containerId) : (btn ? btn.closest('.apple-faq-section') : document);
       if (!section) return;
 
-      const filterBtns = section.querySelectorAll('.apple-faq-filter-btn');
-      filterBtns.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      if (btn) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-      }
-
       const targetCat = (category || 'all').trim().toLowerCase();
+
+      // Synchronize active states across both top pill bar and 'Filter by' category buttons
+      const allFilterBtns = section.querySelectorAll('.apple-faq-filter-btn, .apple-faq-tag-chip');
+      allFilterBtns.forEach(b => {
+        const cat = (b.getAttribute('data-cat') || (b.getAttribute('onclick') || '').match(/filterFaqCategory\('([^']+)'/)?.[1] || '').trim().toLowerCase();
+        const isMatch = cat === targetCat;
+        if (isMatch) {
+          b.classList.add('active');
+          b.setAttribute('aria-selected', 'true');
+        } else {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        }
+      });
 
       // Reset any active search filter so category filter takes dynamic precedence
       const searchInput = section.querySelector('.apple-faq-search-input');
@@ -7473,6 +8928,28 @@
       }
 
       const cards = section.querySelectorAll('.apple-faq-card');
+      const listContainer = section.querySelector('.apple-faq-list');
+
+      // Ensure original index is cached and restore natural DOM ordering
+      cards.forEach((card, idx) => {
+        if (!card.hasAttribute('data-original-index')) {
+          card.setAttribute('data-original-index', idx);
+        }
+      });
+
+      if (listContainer) {
+        const sortedCards = Array.from(cards).sort((a, b) => {
+          const idxA = parseInt(a.getAttribute('data-original-index'), 10) || 0;
+          const idxB = parseInt(b.getAttribute('data-original-index'), 10) || 0;
+          return idxA - idxB;
+        });
+        sortedCards.forEach(card => {
+          card.style.order = '';
+          card.removeAttribute('data-search-score');
+          listContainer.appendChild(card);
+        });
+      }
+
       let visibleCount = 0;
       cards.forEach(card => {
         const cardCat = (card.getAttribute('data-category') || '').trim().toLowerCase();
@@ -7517,55 +8994,130 @@
       const wrapper = inputEl.closest('.apple-faq-search-wrapper') || section.querySelector('.apple-faq-search-wrapper');
       const clearBtn = wrapper ? wrapper.querySelector('.apple-faq-search-clear') : section.querySelector('.apple-faq-search-clear');
       const countBadge = wrapper ? wrapper.querySelector('.apple-faq-search-count') : section.querySelector('.apple-faq-search-count');
+      const listContainer = section.querySelector('.apple-faq-list');
+      const cards = section.querySelectorAll('.apple-faq-card');
+
+      // Ensure stable original index is cached for every card
+      cards.forEach((card, idx) => {
+        if (!card.hasAttribute('data-original-index')) {
+          card.setAttribute('data-original-index', idx);
+        }
+      });
 
       // Instantly toggle clear button visibility
       if (clearBtn) {
         clearBtn.style.display = rawQuery.length > 0 ? 'inline-flex' : 'none';
       }
 
-      // Multi-keyword token matching (supports multiple words like "web security" or "pricing retainers")
+      // Multi-keyword token matching
       const terms = query.split(/\s+/).filter(Boolean);
-      const cards = section.querySelectorAll('.apple-faq-card');
-      let visibleCount = 0;
-      let singleMatchingCard = null;
 
-      cards.forEach(card => {
-        if (terms.length === 0) {
-          card.style.display = '';
-          visibleCount++;
-        } else {
-          const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
-          const qText = (card.querySelector('.apple-faq-question')?.textContent || '').toLowerCase();
-          const bodyText = (card.querySelector('.apple-faq-body')?.textContent || '').toLowerCase();
-          const metaText = (card.querySelector('.apple-faq-meta')?.textContent || '').toLowerCase();
-          const combined = `${cardCat} ${qText} ${metaText} ${bodyText}`;
+      // When search query is empty, respect active category filter and restore natural order
+      if (terms.length === 0) {
+        const activeFilter = section.querySelector('.apple-faq-tag-chip.active, .apple-faq-filter-btn.active');
+        const activeCat = (activeFilter ? (activeFilter.getAttribute('data-cat') || activeFilter.getAttribute('onclick')?.match(/filterFaqCategory\('([^']+)'/)?.[1] || 'all') : 'all').trim().toLowerCase();
 
-          const matchesAllTerms = terms.every(term => combined.includes(term));
-          if (matchesAllTerms) {
+        // Restore natural original DOM order and reset CSS flex order
+        if (listContainer) {
+          const sortedCards = Array.from(cards).sort((a, b) => {
+            const idxA = parseInt(a.getAttribute('data-original-index'), 10) || 0;
+            const idxB = parseInt(b.getAttribute('data-original-index'), 10) || 0;
+            return idxA - idxB;
+          });
+          sortedCards.forEach(card => {
+            card.style.order = '';
+            card.removeAttribute('data-search-score');
+            listContainer.appendChild(card);
+          });
+        }
+
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const cardCat = (card.getAttribute('data-category') || '').trim().toLowerCase();
+          const catTokens = cardCat.split(/\s+/);
+          if (activeCat === 'all' || catTokens.includes(activeCat) || cardCat.includes(activeCat)) {
             card.style.display = '';
             visibleCount++;
-            singleMatchingCard = card;
           } else {
             card.style.display = 'none';
           }
+        });
+
+        if (countBadge) countBadge.style.display = 'none';
+        const emptyEl = section.querySelector('.apple-faq-empty');
+        if (emptyEl) emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+        return;
+      }
+
+      // Score matching cards: questions with matches in the title rank higher than those only in the answer
+      const matchingCards = [];
+      const nonMatchingCards = [];
+      let visibleCount = 0;
+
+      cards.forEach((card, idx) => {
+        const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
+        const qText = (card.querySelector('.apple-faq-question')?.textContent || '').toLowerCase();
+        const bodyText = (card.querySelector('.apple-faq-body')?.textContent || '').toLowerCase();
+        const metaText = (card.querySelector('.apple-faq-meta')?.textContent || '').toLowerCase();
+        const combined = `${cardCat} ${qText} ${metaText} ${bodyText}`;
+
+        const matchesAllTerms = terms.every(term => combined.includes(term));
+        const originalIndex = parseInt(card.getAttribute('data-original-index'), 10) || idx;
+
+        if (matchesAllTerms) {
+          const scoreData = calculateFaqScore(card, query, terms);
+          card.style.display = '';
+          card.setAttribute('data-search-score', scoreData.score);
+          matchingCards.push({
+            card,
+            score: scoreData.score,
+            hasTitleMatch: scoreData.hasTitleMatch,
+            titleHits: scoreData.titleHits,
+            originalIndex
+          });
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+          card.removeAttribute('data-search-score');
+          card.style.order = '999';
+          nonMatchingCards.push({
+            card,
+            originalIndex
+          });
         }
       });
 
+      // Sort matching cards by relevance score descending; ties fall back to original index
+      matchingCards.sort((a, b) => {
+        if (b.score !== a.score) {
+          return b.score - a.score;
+        }
+        return a.originalIndex - b.originalIndex;
+      });
+
+      // Update CSS flex order and re-append cards to DOM in scored ranking order
+      if (listContainer) {
+        matchingCards.forEach((item, rank) => {
+          item.card.style.order = rank;
+          listContainer.appendChild(item.card);
+        });
+        nonMatchingCards.forEach(item => {
+          listContainer.appendChild(item.card);
+        });
+      }
+
       // Update interactive search match badge
       if (countBadge) {
-        if (terms.length > 0) {
-          countBadge.textContent = visibleCount === 1 ? '1 match' : `${visibleCount} matches`;
-          countBadge.style.display = 'inline-block';
-        } else {
-          countBadge.style.display = 'none';
-        }
+        countBadge.textContent = visibleCount === 1 ? '1 match' : `${visibleCount} matches`;
+        countBadge.style.display = 'inline-block';
       }
 
       // If user searched for a specific topic with exactly 1 match, auto-expand for instant convenience
-      if (terms.length > 0 && visibleCount === 1 && singleMatchingCard) {
-        if (!singleMatchingCard.classList.contains('open')) {
-          singleMatchingCard.classList.add('open');
-          const trigger = singleMatchingCard.querySelector('.apple-faq-trigger');
+      const topCard = matchingCards.length > 0 ? matchingCards[0].card : null;
+      if (visibleCount === 1 && topCard) {
+        if (!topCard.classList.contains('open')) {
+          topCard.classList.add('open');
+          const trigger = topCard.querySelector('.apple-faq-trigger');
           if (trigger) trigger.setAttribute('aria-expanded', 'true');
         }
       }
@@ -7604,10 +9156,10 @@
         if (countBadge) countBadge.style.display = 'none';
 
         // Re-apply currently active category filter
-        const activeCategoryBtn = section ? section.querySelector('.apple-faq-filter-btn.active') : null;
+        const activeCategoryBtn = section ? section.querySelector('.apple-faq-tag-chip.active, .apple-faq-filter-btn.active') : null;
         if (activeCategoryBtn) {
-          const catMatch = activeCategoryBtn.getAttribute('onclick')?.match(/filterFaqCategory\('([^']+)'/);
-          const currentCategory = catMatch ? catMatch[1] : 'all';
+          const catMatch = activeCategoryBtn.getAttribute('data-cat') || activeCategoryBtn.getAttribute('onclick')?.match(/filterFaqCategory\('([^']+)'/)?.[1];
+          const currentCategory = catMatch ? catMatch.toLowerCase() : 'all';
           filterFaqCategory(currentCategory, activeCategoryBtn, containerId);
         } else {
           searchFaq(input, containerId);
@@ -7684,9 +9236,12 @@
 
       window.history.pushState(null, '', '#' + targetPath);
 
-      // Trigger transition particle reaction if available
+      // Trigger transition particle & liquid distortion reactions if available
       if (window.vmParticleTriggerTransition) {
         window.vmParticleTriggerTransition();
+      }
+      if (window.vmLiquidTriggerTransition) {
+        window.vmLiquidTriggerTransition();
       }
 
       // If user navigated to Labs, trigger initial quote calculation & lab canvas resize
@@ -7738,10 +9293,27 @@
     }
 
     // =====================================
-    // Apple Metrics Animated Countdown System
+    // Apple Metrics Animated Countdown & Intersection Observer System
     // =====================================
     let metricsCountdownTriggered = false;
     let metricsCountdownRafs = [];
+    let metricsObserverInstance = null;
+
+    /**
+     * Cinematic Apple Easing Function:
+     * Modeled after Apple's signature cubic-bezier(0.16, 1, 0.3, 1).
+     * Delivers an authoritative swift acceleration into a luxurious, velvet deceleration tail.
+     *
+     * @param {number} t - Normalized progress [0, 1]
+     * @returns {number} - Eased progress [0, 1]
+     */
+    function cinematicEase(t) {
+      t = Math.max(0, Math.min(1, t));
+      if (t === 0) return 0;
+      if (t === 1) return 1;
+      // High-order quartic-quintic blend curve for cinematic momentum and graceful deceleration
+      return 1 - Math.pow(1 - t, 4.4);
+    }
 
     function animateSingleMetric(item, staggerDelay = 0) {
       const valueEl = item.querySelector('.apple-metric-value');
@@ -7754,6 +9326,7 @@
       const targetFinal = valueEl.dataset.targetFinal || `${prefix}${target}${suffix}`;
       const decimals = parseInt(valueEl.dataset.decimals || '0', 10);
       const duration = parseInt(valueEl.dataset.duration || '1600', 10);
+      const is4K = target === 4 && (suffix.includes('K') || targetFinal.includes('K'));
       const startTime = performance.now() + staggerDelay;
 
       item.classList.remove('counted-complete', 'counted-pop');
@@ -7772,17 +9345,29 @@
 
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / duration);
-        // Exponential ease-out for thrilling countdown deceleration
-        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const ease = cinematicEase(progress);
 
-        if (decimals > 0 && target <= 1) {
-          const current = (target * ease).toFixed(decimals);
-          valueEl.textContent = `${prefix}${current}${suffix}`;
+        // High-precision cinematic interpolation tailored to each metric type
+        if (is4K) {
+          if (progress < 1) {
+            const current = (target * ease).toFixed(1);
+            valueEl.textContent = `${prefix}${current}K Ultra`;
+          } else {
+            valueEl.textContent = targetFinal;
+          }
+        } else if (decimals > 0 && target <= 1) {
+          if (progress < 1) {
+            const current = (target * ease).toFixed(decimals);
+            valueEl.textContent = `${prefix}${current}${suffix}`;
+          } else {
+            valueEl.textContent = targetFinal;
+          }
         } else {
           const current = Math.round(target * ease);
           valueEl.textContent = `${prefix}${current}${suffix}`;
         }
 
+        // Synchronize visual progress bar tracking with the cinematic curve
         if (barEl) {
           barEl.style.width = `${(ease * 100).toFixed(1)}%`;
         }
@@ -7796,14 +9381,51 @@
           item.classList.add('counted-complete', 'counted-pop');
           if (barEl) barEl.style.width = '100%';
 
+          if (typeof playAppleHaptic === 'function') {
+            playAppleHaptic('light');
+          }
+
           setTimeout(() => {
             item.classList.remove('counted-pop');
-          }, 450);
+          }, 550);
         }
       }
 
       const id = requestAnimationFrame(update);
       metricsCountdownRafs.push(id);
+    }
+
+    function resetMetricsBanner() {
+      const banner = document.getElementById('appleMetricsBanner');
+      if (!banner) return;
+      banner.classList.remove('in-view');
+      metricsCountdownTriggered = false;
+
+      // Cancel running animation frames
+      metricsCountdownRafs.forEach(id => cancelAnimationFrame(id));
+      metricsCountdownRafs = [];
+
+      const items = banner.querySelectorAll('.apple-metric-item');
+      items.forEach(item => {
+        item.classList.remove('is-visible', 'counting', 'counted-complete', 'counted-pop');
+        const valEl = item.querySelector('.apple-metric-value');
+        const barEl = item.querySelector('.apple-metric-progress-bar');
+        if (valEl) {
+          const prefix = valEl.dataset.prefix || '';
+          const suffix = valEl.dataset.suffix || '';
+          if (valEl.dataset.targetFinal === '4K Ultra') {
+            valEl.textContent = '0.0K Ultra';
+          } else if (valEl.dataset.targetFinal === '1 Year') {
+            valEl.textContent = '0.0 Year';
+          } else {
+            valEl.textContent = `${prefix}0${suffix}`;
+          }
+        }
+        if (barEl) {
+          barEl.style.transition = 'none';
+          barEl.style.width = '0%';
+        }
+      });
     }
 
     function triggerMetricsCountdown(force = false) {
@@ -7816,20 +9438,29 @@
       metricsCountdownRafs.forEach(id => cancelAnimationFrame(id));
       metricsCountdownRafs = [];
 
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      banner.classList.add('in-view');
       const items = banner.querySelectorAll('.apple-metric-item');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (prefersReducedMotion) {
         items.forEach(item => {
+          item.classList.add('is-visible', 'counted-complete');
           const valEl = item.querySelector('.apple-metric-value');
           if (valEl && valEl.dataset.targetFinal) valEl.textContent = valEl.dataset.targetFinal;
-          item.classList.add('counted-complete');
+          const barEl = item.querySelector('.apple-metric-progress-bar');
+          if (barEl) barEl.style.width = '100%';
         });
         return;
       }
 
+      // Staggered cinematic cascade entrance & roll
       items.forEach((item, idx) => {
-        animateSingleMetric(item, idx * 110);
+        const cascadeDelay = idx * 130;
+        setTimeout(() => {
+          item.classList.add('is-visible');
+        }, cascadeDelay);
+
+        animateSingleMetric(item, cascadeDelay + 70);
       });
     }
 
@@ -7837,26 +9468,43 @@
       const banner = document.getElementById('appleMetricsBanner');
       if (!banner) return;
 
+      // Mark the banner as observer-ready for graceful CSS progressive enhancement
+      banner.classList.add('observe-ready');
+
+      const items = banner.querySelectorAll('.apple-metric-item');
+      items.forEach((item, idx) => {
+        item.style.setProperty('--item-idx', idx);
+      });
+
       if (!('IntersectionObserver' in window)) {
-        triggerMetricsCountdown();
+        triggerMetricsCountdown(true);
         return;
       }
 
-      const observer = new IntersectionObserver((entries) => {
+      if (metricsObserverInstance) {
+        metricsObserverInstance.disconnect();
+      }
+
+      // IntersectionObserver calibrated for cinematic scroll-triggered entry
+      metricsObserverInstance = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            triggerMetricsCountdown();
-          } else {
-            // Allow re-trigger when scrolled away and back
-            metricsCountdownTriggered = false;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+            triggerMetricsCountdown(false);
+          } else if (!entry.isIntersecting || entry.intersectionRatio === 0) {
+            // Smoothly reset so user experiences the cinematic cascade when scrolling back
+            resetMetricsBanner();
           }
         });
-      }, { threshold: 0.2 });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -8% 0px',
+        threshold: [0, 0.12, 0.35]
+      });
 
-      observer.observe(banner);
+      metricsObserverInstance.observe(banner);
 
-      // Interactive click on individual metric cards to replay countdown
-      banner.querySelectorAll('.apple-metric-item').forEach(item => {
+      // Interactive click on individual metric cards to replay countdown with tactile feedback
+      items.forEach(item => {
         item.addEventListener('click', () => {
           animateSingleMetric(item, 0);
           if (typeof playAppleHaptic === 'function') {
@@ -9475,6 +11123,393 @@
     }
     window.openLiveSupportChat = openLiveSupportChat;
 
+    // =====================================
+    // Creative 3D Exploded View Engine
+    // =====================================
+    (function initExplodedViewModule() {
+      const explodedLayersData = [
+        {
+          index: '01',
+          tag: 'Foundation & Positioning',
+          title: 'Commercial Strategy',
+          desc: 'Every engagement begins with audience intelligence, competitive positioning, and offer architecture — ensuring every visual and campaign converts real buyers in Lusaka and beyond.',
+          serviceKey: 'social-media',
+          actionLabel: 'Explore Social Strategy',
+          specs: [
+            { k: 'Discovery Sprint', v: '48-Hour Brand Audit' },
+            { k: 'Target Markets', v: 'Zambia & Southern Africa' },
+            { k: 'Deliverable', v: 'Channel & Content Roadmap' }
+          ]
+        },
+        {
+          index: '02',
+          tag: 'Identity & Print',
+          title: 'Brand Identity & Print',
+          desc: 'Cohesive vector logo marks, brand books, stationery dies, packaging, and 300 DPI CMYK print collateral engineered for unmistakable authority across physical and digital touchpoints.',
+          serviceKey: 'branding',
+          actionLabel: 'Explore Identity Systems',
+          specs: [
+            { k: 'Master Formats', v: 'AI · SVG · EPS · 300 DPI PDF' },
+            { k: 'Turnaround', v: '5–7 Business Days' },
+            { k: 'Ownership', v: '100% Client IP Rights' }
+          ]
+        },
+        {
+          index: '03',
+          tag: 'Digital Architecture',
+          title: 'Web & Cloud Platform',
+          desc: 'Sub-second responsive websites and custom web portals built with TLS 1.3 security, automated cloud backups, and instant WhatsApp lead routing.',
+          serviceKey: 'web-design',
+          actionLabel: 'Explore Web Packages',
+          specs: [
+            { k: 'Included Hosting', v: '1 Year Managed Cloud + SSL' },
+            { k: 'Performance Target', v: '< 1.0s First Paint' },
+            { k: 'Starting Tier', v: 'From K6,500 / Year' }
+          ]
+        },
+        {
+          index: '04',
+          tag: 'Cinema & Production',
+          title: '4K Cinema & Reels',
+          desc: 'Sony FX-series 10-bit 4:2:2 cinema production, licensed 4K HDR drone aerials, DaVinci Resolve color grading, and high-retention vertical reels crafted for modern feeds.',
+          serviceKey: 'videography',
+          actionLabel: 'Explore 4K Production',
+          specs: [
+            { k: 'Capture Spec', v: '4K 10-Bit S-Log3 · G Master' },
+            { k: 'Post-Production', v: 'DaVinci Resolve Studio' },
+            { k: 'Delivery Ratios', v: '16:9 · 9:16 · 1:1 ProRes' }
+          ]
+        },
+        {
+          index: '05',
+          tag: 'Conversion & Growth',
+          title: 'Paid Acquisition & ROI',
+          desc: 'Precision Meta and Google ad campaigns built around concrete conversion pathways — turning attention directly into WhatsApp inquiries, booked calls, and measurable pipeline growth.',
+          serviceKey: 'digital-marketing',
+          actionLabel: 'Explore Paid Campaigns',
+          specs: [
+            { k: 'Channels', v: 'Meta Ads · Instagram · Google' },
+            { k: 'Entry Budget', v: 'From K450 / Campaign' },
+            { k: 'Lead Routing', v: 'Instant WhatsApp & CRM Relay' }
+          ]
+        }
+      ];
+
+      let activeLayerIdx = 4;
+      let targetDepth = 0.85;
+      let currentDepth = 0.15;
+      let autoOrbit = true;
+      let userInteracted = false;
+      let isVisibleInViewport = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragMoved = false;
+      let targetRotX = 56;
+      let targetRotZ = -34;
+      let currentRotX = 56;
+      let currentRotZ = -34;
+      let orbitPhase = 0;
+      let rafId = null;
+
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function updatePresetButtons(pct) {
+        const btns = document.querySelectorAll('.exploded-preset-btn');
+        btns.forEach(btn => {
+          const val = parseInt(btn.getAttribute('data-preset'), 10);
+          const isMatch = (pct <= 12 && val === 0) || (pct > 12 && pct <= 72 && val === 55) || (pct > 72 && val === 100);
+          btn.classList.toggle('active', isMatch);
+        });
+      }
+
+      function applyTransforms() {
+        const assembly = document.getElementById('explodedAssembly');
+        const stageCard = document.getElementById('explodedStageCard');
+        const shadow = document.getElementById('explodedFloorShadow');
+        if (!assembly) return;
+
+        const reduced = prefersReducedMotion();
+        const isNarrow = window.innerWidth <= 600;
+        const maxSpacing = isNarrow ? 42 : 66;
+        const depth = reduced ? targetDepth : currentDepth;
+
+        // Smoothly interpolate rotation
+        if (autoOrbit && !isDragging && !reduced) {
+          orbitPhase += 0.012;
+        }
+        const orbitOffsetZ = autoOrbit && !reduced ? Math.sin(orbitPhase) * 9 : 0;
+        const orbitOffsetX = autoOrbit && !reduced ? Math.cos(orbitPhase * 0.7) * 3.5 : 0;
+
+        const finalRotX = currentRotX + orbitOffsetX;
+        const finalRotZ = currentRotZ + orbitOffsetZ;
+
+        assembly.style.transform = `rotateX(${finalRotX.toFixed(2)}deg) rotateZ(${finalRotZ.toFixed(2)}deg)`;
+
+        // Update exploded visual badge state
+        if (stageCard) {
+          stageCard.classList.toggle('is-exploded', depth > 0.28);
+        }
+
+        // Position each of the 5 plates along the 3D Z-axis
+        const layers = assembly.querySelectorAll('.exploded-layer');
+        layers.forEach(layerEl => {
+          const idx = parseInt(layerEl.getAttribute('data-layer'), 10);
+          const centeredIdx = idx - 2; // -2, -1, 0, +1, +2
+          const collapsedZ = idx * 3;  // tightly stacked monolith when depth === 0
+          const explodedZ = centeredIdx * maxSpacing;
+          const activeBoost = idx === activeLayerIdx ? (depth * 14) : 0;
+          const z = collapsedZ + (explodedZ - collapsedZ) * depth + activeBoost;
+          const scale = idx === activeLayerIdx ? (1 + depth * 0.025) : 1;
+
+          layerEl.style.transform = `translateZ(${z.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+          layerEl.classList.toggle('is-active', idx === activeLayerIdx);
+          layerEl.classList.toggle('is-dimmed', depth > 0.25 && idx !== activeLayerIdx);
+        });
+
+        if (shadow) {
+          const shadowScale = 1.04 - depth * 0.14;
+          const shadowOpacity = 0.85 - depth * 0.3;
+          shadow.style.transform = `translateZ(${(-150 - depth * 45).toFixed(1)}px) scale(${shadowScale.toFixed(3)})`;
+          shadow.style.opacity = shadowOpacity.toFixed(2);
+        }
+      }
+
+      function tick() {
+        if (!isVisibleInViewport) {
+          rafId = null;
+          return;
+        }
+
+        const homeView = document.getElementById('view-home');
+        if (homeView && !homeView.classList.contains('active')) {
+          rafId = null;
+          return;
+        }
+
+        const reduced = prefersReducedMotion();
+        if (reduced) {
+          currentDepth = targetDepth;
+          currentRotX = targetRotX;
+          currentRotZ = targetRotZ;
+          applyTransforms();
+          rafId = null;
+          return;
+        }
+
+        currentDepth += (targetDepth - currentDepth) * 0.1;
+        currentRotX += (targetRotX - currentRotX) * 0.12;
+        currentRotZ += (targetRotZ - currentRotZ) * 0.12;
+
+        applyTransforms();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function ensureLoop() {
+        if (!rafId && isVisibleInViewport) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      window.selectExplodedLayer = function(layerIdx) {
+        if (dragMoved) return;
+        const data = explodedLayersData[layerIdx];
+        if (!data) return;
+
+        activeLayerIdx = layerIdx;
+        userInteracted = true;
+
+        // If completely assembled when clicking from the list, gently split open so the selected layer is clearly visible
+        if (targetDepth < 0.35) {
+          window.handleExplosionSlider(75);
+          const slider = document.getElementById('explodedDepthSlider');
+          if (slider) slider.value = '75';
+        }
+
+        // Sync list rows
+        document.querySelectorAll('.exploded-list-item').forEach(btn => {
+          const btnIdx = parseInt(btn.getAttribute('data-layer-btn'), 10);
+          const isMatch = btnIdx === layerIdx;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        // Update detail panel
+        const idxEl = document.getElementById('explodedDetailIndex');
+        const tagEl = document.getElementById('explodedDetailTag');
+        const titleEl = document.getElementById('explodedDetailTitle');
+        const descEl = document.getElementById('explodedDetailDesc');
+        const specsEl = document.getElementById('explodedSpecRows');
+        const actionBtn = document.getElementById('explodedActionBtn');
+
+        if (idxEl) idxEl.textContent = data.index;
+        if (tagEl) tagEl.textContent = data.tag;
+        if (titleEl) titleEl.textContent = data.title;
+        if (descEl) descEl.textContent = data.desc;
+        if (actionBtn) actionBtn.textContent = data.actionLabel;
+        if (specsEl) {
+          specsEl.innerHTML = data.specs
+            .map(s => `
+              <div class="exploded-spec-row">
+                <span class="exploded-spec-key">${s.k}</span>
+                <span class="exploded-spec-val">${s.v}</span>
+              </div>
+            `)
+            .join('');
+        }
+
+        applyTransforms();
+
+        if (typeof playAppleHaptic === 'function') {
+          playAppleHaptic('click');
+        }
+      };
+
+      window.inspectActiveExplodedService = function() {
+        const data = explodedLayersData[activeLayerIdx];
+        if (!data) return;
+        if (typeof openServiceDetail === 'function') {
+          openServiceDetail(data.serviceKey);
+        }
+      };
+
+      window.handleExplosionSlider = function(val) {
+        userInteracted = true;
+        const pct = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+        targetDepth = pct / 100;
+        const readout = document.getElementById('explodedDepthReadout');
+        if (readout) readout.textContent = `${pct}%`;
+        updatePresetButtons(pct);
+        if (prefersReducedMotion()) {
+          currentDepth = targetDepth;
+          applyTransforms();
+        } else {
+          ensureLoop();
+        }
+      };
+
+      window.setExplosionPreset = function(pct, btn) {
+        userInteracted = true;
+        const slider = document.getElementById('explodedDepthSlider');
+        if (slider) slider.value = String(pct);
+        window.handleExplosionSlider(pct);
+        if (btn) {
+          document.querySelectorAll('.exploded-preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+        if (typeof playAppleHaptic === 'function') {
+          playAppleHaptic('click');
+        }
+      };
+
+      window.toggleExplodedOrbit = function() {
+        autoOrbit = !autoOrbit;
+        const btn = document.getElementById('explodedOrbitBtn');
+        if (btn) {
+          btn.classList.toggle('active', autoOrbit);
+          btn.setAttribute('aria-pressed', autoOrbit ? 'true' : 'false');
+        }
+        if (autoOrbit) ensureLoop();
+        if (typeof playAppleHaptic === 'function') {
+          playAppleHaptic('click');
+        }
+      };
+
+      function initExplodedInteractions() {
+        const section = document.getElementById('section-exploded-view');
+        const viewport = document.getElementById('explodedViewport');
+        if (!section || !viewport) return;
+
+        if (prefersReducedMotion()) {
+          autoOrbit = false;
+          const orbitBtn = document.getElementById('explodedOrbitBtn');
+          if (orbitBtn) {
+            orbitBtn.classList.remove('active');
+            orbitBtn.setAttribute('aria-pressed', 'false');
+          }
+          currentDepth = 0.85;
+          targetDepth = 0.85;
+          applyTransforms();
+        }
+
+        let activePointerId = null;
+
+        // Pointer drag-to-orbit on 3D stage (defer pointer capture until drag threshold so child layer clicks fire reliably)
+        viewport.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          dragMoved = false;
+          activePointerId = e.pointerId;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (!dragMoved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+            dragMoved = true;
+            viewport.classList.add('is-dragging');
+            if (viewport.setPointerCapture && activePointerId !== null) {
+              try { viewport.setPointerCapture(activePointerId); } catch (_) {}
+            }
+          }
+          if (!dragMoved) return;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          targetRotZ = Math.max(-72, Math.min(18, targetRotZ + dx * 0.32));
+          targetRotX = Math.max(32, Math.min(74, targetRotX - dy * 0.25));
+          ensureLoop();
+        });
+
+        const endDrag = (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          viewport.classList.remove('is-dragging');
+          if (viewport.releasePointerCapture && activePointerId !== null) {
+            try { viewport.releasePointerCapture(activePointerId); } catch (_) {}
+          }
+          activePointerId = null;
+          setTimeout(() => { dragMoved = false; }, 60);
+        };
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        // Scroll-triggered explosion reveal via IntersectionObserver
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              isVisibleInViewport = entry.isIntersecting;
+              if (entry.isIntersecting) {
+                if (!userInteracted && !prefersReducedMotion()) {
+                  targetDepth = 0.85;
+                  const slider = document.getElementById('explodedDepthSlider');
+                  const readout = document.getElementById('explodedDepthReadout');
+                  if (slider) slider.value = '85';
+                  if (readout) readout.textContent = '85%';
+                  updatePresetButtons(85);
+                }
+                ensureLoop();
+              }
+            });
+          }, { threshold: 0.16 });
+          observer.observe(section);
+        } else {
+          isVisibleInViewport = true;
+          currentDepth = targetDepth;
+          applyTransforms();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initExplodedInteractions);
+      } else {
+        initExplodedInteractions();
+      }
+    })();
+
   </script>
 
   <!-- Mobile Quick Action Dock (Visible exclusively on mobile screens) -->
@@ -9530,5 +11565,8 @@
 
   <!-- Vigorish Labs: Creative Technology Laboratory Interactive Engine -->
   <script src="/js/labs-engine.js" onerror="this.onerror=null; this.src='public/js/labs-engine.js';"></script>
+
+  <!-- Vigorish Media Site-Wide Creative Liquid Distortion Engine -->
+  <script src="/js/liquid-distortion.js" onerror="this.onerror=null; this.src='public/js/liquid-distortion.js';"></script>
 </body>
 </html>

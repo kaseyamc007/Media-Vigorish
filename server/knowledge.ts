@@ -7,7 +7,7 @@ export const STUDIO_KNOWLEDGE_BASE = `
 - Headquarters & Physical Address: Chibuluma Road, New Kasama, Lusaka, Zambia.
 - Ownership: 100% independent Zambian creative media and digital architecture company.
 - Mission: Elevate businesses with world-class visual identity, 4K cinema storytelling, high-performing web platforms, and data-driven marketing.
-- Email: mediavigorish@gmail.com
+- Email: info@mediavigorish.com
 - Direct Support Hotline: +260 97 989 4567
 - Business Hours: Monday to Saturday, 08:00 to 18:00 Central Africa Time (CAT).
 
@@ -94,7 +94,7 @@ export const STUDIO_KNOWLEDGE_BASE = `
 - Where are you located?
   Our physical creative studio is located at Chibuluma Road, New Kasama, Lusaka, Zambia. We serve clients across Lusaka, the Copperbelt (Ndola, Kitwe), Livingstone, and regional international clients across Africa and beyond.
 - How do we get started?
-  Clients can submit a project brief through our website, request a consultation, or contact our team directly at +260 97 989 4567 or mediavigorish@gmail.com.
+  Clients can submit a project brief through our website, request a consultation, or contact our team directly at +260 97 989 4567 or info@mediavigorish.com.
 - Do you offer custom packages?
   Yes, every corporate tier can be tailored to match your specific scope, timelines, and budget.
 - Can you travel for video production outside Lusaka?

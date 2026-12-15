@@ -857,7 +857,7 @@
     // Human escalation request
     if (/\b(human|person|agent|representative|advisor|manager|call me|speak to someone|talk to someone)\b/i.test(q)) {
       return {
-        text: `I’d like to make sure you get immediate direct assistance, ${name}. Our creative leads are on standby and can be reached directly via WhatsApp or phone at **+260 97 989 4567** or email at **mediavigorish@gmail.com**.\n\nClick below to connect with us instantly on WhatsApp:`,
+        text: `I’d like to make sure you get immediate direct assistance, ${name}. Our creative leads are on standby and can be reached directly via WhatsApp or phone at **+260 97 989 4567** or email at **info@mediavigorish.com**.\n\nClick below to connect with us instantly on WhatsApp:`,
         escalate: true,
         whatsappLink: `https://wa.me/260979894567?text=${encodeURIComponent('Hello Vigorish Media team, my name is ' + name + ' and I am inquiring about your creative services.')}`
       };
@@ -930,7 +930,7 @@
     // Contact
     if (/contact|email|phone|call|whatsapp|reach|number/i.test(q)) {
       return {
-        text: `You can reach our creative team directly:\n• **Phone / WhatsApp**: +260 97 989 4567\n• **Email**: mediavigorish@gmail.com\n• **Studio Address**: Chibuluma Road, New Kasama, Lusaka, Zambia\n\nYou can also click the WhatsApp button below to start an instant direct chat:`,
+        text: `You can reach our creative team directly:\n• **Phone / WhatsApp**: +260 97 989 4567\n• **Email**: info@mediavigorish.com\n• **Studio Address**: Chibuluma Road, New Kasama, Lusaka, Zambia\n\nYou can also click the WhatsApp button below to start an instant direct chat:`,
         escalate: false,
         whatsappLink: `https://wa.me/260979894567?text=${encodeURIComponent('Hello Vigorish Media team, my name is ' + name + ' and I am reaching out from your website.')}`
       };

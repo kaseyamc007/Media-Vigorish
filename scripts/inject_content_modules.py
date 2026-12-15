@@ -226,7 +226,7 @@ FINAL_CTA_HTML = '''
       <div class="apple-final-cta-actions">
         <a href="#/contact" class="btn-apple-pill" style="font-size: 16px; padding: 14px 34px;" onclick="navigateTo('/contact'); return false;">Start Your Project</a>
         <a href="https://wa.me/260979894567" target="_blank" rel="noopener" class="btn-apple-secondary" style="font-size: 15px; padding: 14px 28px;">Direct WhatsApp: +260 97 989 4567</a>
-        <a href="mailto:mediavigorish@gmail.com" class="apple-link-cta" style="font-size: 15px; color: #2997ff;">Email Studio Direct &gt;</a>
+        <a href="mailto:info@mediavigorish.com" class="apple-link-cta" style="font-size: 15px; color: #2997ff;">Email Studio Direct &gt;</a>
       </div>
     </div>
   </section>
