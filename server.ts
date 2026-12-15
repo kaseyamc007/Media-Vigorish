@@ -330,6 +330,151 @@ ${recentTrail}
     });
   });
 
+  // 10. GET /api/newsroom/bbc-tech
+  // Live BBC Technology feed proxy & normalizer for the Vigorish Media Tech Vlog & Blog Newsroom
+  interface BbcTechPost {
+    id: string;
+    title: string;
+    summary: string;
+    link: string;
+    publishedAt: string;
+    publishedLabel: string;
+    thumbnail: string;
+    format: 'vlog' | 'blog';
+    topic: string;
+    categoryKey: 'ai' | 'cyber' | 'platforms' | 'vlog';
+  }
+
+  let bbcNewsroomCache: { items: BbcTechPost[]; fetchedAt: number; live: boolean } | null = null;
+  const BBC_CACHE_TTL_MS = 15 * 60 * 1000;
+
+  const decodeXmlEntities = (str: string): string =>
+    str
+      .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+      .replace(/&amp;/g, '&')
+      .replace(/&apos;/g, "'")
+      .replace(/&#39;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/<[^>]+>/g, '')
+      .trim();
+
+  const classifyBbcTechItem = (title: string, desc: string, link: string): {
+    format: 'vlog' | 'blog';
+    topic: string;
+    categoryKey: 'ai' | 'cyber' | 'platforms' | 'vlog';
+  } => {
+    const text = `${title} ${desc}`.toLowerCase();
+    const isVideo = link.includes('/news/videos/') || link.includes('/av/');
+    if (isVideo) {
+      return { format: 'vlog', topic: 'Video Vlog', categoryKey: 'vlog' };
+    }
+    if (/breach|hack|cyber|security|encryption|scam|fraud|bank|password|leak|ransom/i.test(text)) {
+      return { format: 'blog', topic: 'Cybersecurity', categoryKey: 'cyber' };
+    }
+    if (/meta|instagram|facebook|whatsapp|tiktok|x |outage|apple|google|phone|app|social|stream/i.test(text)) {
+      return { format: 'blog', topic: 'Platforms & Media', categoryKey: 'platforms' };
+    }
+    return { format: 'blog', topic: 'AI & Chips', categoryKey: 'ai' };
+  };
+
+  const formatBbcPubDate = (rawDate: string): string => {
+    const parsed = new Date(rawDate);
+    if (Number.isNaN(parsed.getTime())) return 'Recent Dispatch';
+    return parsed.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  };
+
+  app.get('/api/newsroom/bbc-tech', async (req: Request, res: Response) => {
+    const forceRefresh = req.query.refresh === '1';
+    const now = Date.now();
+
+    if (!forceRefresh && bbcNewsroomCache && now - bbcNewsroomCache.fetchedAt < BBC_CACHE_TTL_MS) {
+      return res.json({
+        source: 'BBC Technology',
+        sourceUrl: 'https://www.bbc.com/technology',
+        live: bbcNewsroomCache.live,
+        fetchedAt: new Date(bbcNewsroomCache.fetchedAt).toISOString(),
+        items: bbcNewsroomCache.items
+      });
+    }
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      const response = await fetch('https://feeds.bbci.co.uk/news/technology/rss.xml', {
+        signal: controller.signal,
+        headers: { 'User-Agent': 'VigorishMediaNewsroom/1.0 (+https://mediavigorish.com)' }
+      });
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        throw new Error(`BBC feed responded with status ${response.status}`);
+      }
+
+      const xml = await response.text();
+      const rawItems = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 12);
+      const parsedItems: BbcTechPost[] = rawItems.map((match, idx) => {
+        const block = match[1];
+        const title = decodeXmlEntities((block.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || 'BBC Technology Update');
+        const rawLink = decodeXmlEntities((block.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || 'https://www.bbc.com/technology');
+        const cleanLink = rawLink.split('?')[0];
+        const summary = decodeXmlEntities((block.match(/<description>([\s\S]*?)<\/description>/) || [])[1] || '');
+        const pubDate = decodeXmlEntities((block.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || '');
+        const thumbMatch = block.match(/<media:thumbnail[^>]+url="([^"]+)"/i) || block.match(/url="([^"]+\.(?:jpg|jpeg|png|webp))"/i);
+        const rawThumb = thumbMatch ? thumbMatch[1] : '';
+        const hiResThumb = rawThumb ? rawThumb.replace(/\/standard\/\d+\//, '/standard/800/') : '';
+        const meta = classifyBbcTechItem(title, summary, cleanLink);
+
+        return {
+          id: `bbc-${idx + 1}`,
+          title,
+          summary,
+          link: cleanLink,
+          publishedAt: pubDate,
+          publishedLabel: formatBbcPubDate(pubDate),
+          thumbnail: hiResThumb,
+          format: meta.format,
+          topic: meta.topic,
+          categoryKey: meta.categoryKey
+        };
+      });
+
+      if (parsedItems.length > 0) {
+        bbcNewsroomCache = { items: parsedItems, fetchedAt: now, live: true };
+        return res.json({
+          source: 'BBC Technology',
+          sourceUrl: 'https://www.bbc.com/technology',
+          live: true,
+          fetchedAt: new Date(now).toISOString(),
+          items: parsedItems
+        });
+      }
+      throw new Error('Parsed 0 items from BBC Technology feed');
+    } catch (err) {
+      if (bbcNewsroomCache && bbcNewsroomCache.items.length > 0) {
+        return res.json({
+          source: 'BBC Technology',
+          sourceUrl: 'https://www.bbc.com/technology',
+          live: false,
+          fetchedAt: new Date(bbcNewsroomCache.fetchedAt).toISOString(),
+          items: bbcNewsroomCache.items
+        });
+      }
+      return res.status(200).json({
+        source: 'BBC Technology',
+        sourceUrl: 'https://www.bbc.com/technology',
+        live: false,
+        fetchedAt: new Date(now).toISOString(),
+        items: []
+      });
+    }
+  });
+
   // Vite middleware for development, or static files in production
   const isProduction = process.env.NODE_ENV === 'production' || 
                        (typeof __filename !== 'undefined' && __filename.endsWith('.cjs')) || 

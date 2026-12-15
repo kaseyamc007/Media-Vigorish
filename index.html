@@ -107,19 +107,20 @@
     }
 
     .apple-nav-container {
-      max-width: 1080px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 24px;
     }
 
     .apple-logo-link {
       display: flex;
       align-items: center;
-      gap: 9px;
+      flex-shrink: 0;
       text-decoration: none;
       color: #f5f5f7;
       font-size: 14px;
@@ -134,8 +135,11 @@
     }
 
     .apple-nav-links {
+      flex: 1;
+      min-width: 0;
       display: flex;
-      gap: 24px;
+      justify-content: space-between;
+      gap: 14px;
       list-style: none;
       align-items: center;
     }
@@ -146,6 +150,8 @@
       font-size: 12.5px;
       font-weight: 400;
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: color 0.2s ease;
       cursor: pointer;
     }
@@ -156,7 +162,12 @@
     .apple-nav-actions {
       display: flex;
       align-items: center;
+      flex-shrink: 0;
       gap: 12px;
+    }
+    .apple-nav-actions > * {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Apple Donate Button (Tuli Bantu Baluse) */
@@ -1535,8 +1546,20 @@
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
+    @media (max-width: 1060px) {
+      .apple-nav-container { padding: 0 18px; gap: 12px; }
       .apple-nav-links { display: none; }
+      .apple-mobile-menu-btn { display: flex; }
+      .apple-nav-actions {
+        order: 2;
+        margin-left: auto;
+        gap: 8px;
+      }
+      .apple-mobile-menu-btn {
+        order: 3;
+      }
+    }
+    @media (max-width: 900px) {
       .apple-bento-grid { grid-template-columns: 1fr; }
       .apple-config-grid { grid-template-columns: 1fr; }
       .apple-case-studies-strip { grid-template-columns: 1fr; }
@@ -2173,7 +2196,333 @@
         transition: opacity 0.2s ease !important;
       }
     }
-  
+
+    /* =========================================================
+       TECH VLOG & BLOG NEWSROOM (BBC TECHNOLOGY DISPATCH)
+       ========================================================= */
+    .newsroom-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .newsroom-source-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #515154;
+    }
+    .newsroom-source-link {
+      color: #0071e3;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .newsroom-source-link:hover {
+      text-decoration: underline;
+    }
+    .newsroom-controls-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .newsroom-filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+    }
+    .newsroom-filter-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #515154;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .newsroom-filter-btn:hover {
+      color: #1d1d1f;
+    }
+    .newsroom-filter-btn.is-active {
+      background: #ffffff;
+      color: #1d1d1f;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .newsroom-refresh-btn {
+      appearance: none;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #ffffff;
+      color: #1d1d1f;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .newsroom-refresh-btn:hover {
+      border-color: #0071e3;
+      color: #0071e3;
+    }
+    .newsroom-refresh-btn:active {
+      transform: scale(0.97);
+    }
+    .newsroom-refresh-btn.is-loading svg {
+      animation: newsroomSpin 0.8s linear infinite;
+    }
+    @keyframes newsroomSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .newsroom-filter-btn:focus-visible,
+    .newsroom-refresh-btn:focus-visible,
+    .newsroom-lead-card:focus-visible,
+    .newsroom-card:focus-visible {
+      outline: 2px solid #0071e3;
+      outline-offset: 2px;
+    }
+
+    /* Lead Spotlight Card */
+    .newsroom-lead-card {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      overflow: hidden;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .newsroom-lead-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 113, 227, 0.3);
+    }
+    .newsroom-lead-media {
+      position: relative;
+      min-height: 300px;
+      background: linear-gradient(135deg, #052f55 0%, #0d1b2a 100%);
+      overflow: hidden;
+    }
+    .newsroom-lead-media img,
+    .newsroom-card-media img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .newsroom-lead-card:hover .newsroom-lead-media img,
+    .newsroom-card:hover .newsroom-card-media img {
+      transform: scale(1.03);
+    }
+    .newsroom-media-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle at 30% 20%, rgba(41, 151, 255, 0.28), transparent 60%), linear-gradient(135deg, #052f55 0%, #0b1220 100%);
+    }
+    .newsroom-media-fallback span {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .newsroom-vlog-play {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+    }
+    .newsroom-vlog-play-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(16, 20, 28, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .newsroom-lead-card:hover .newsroom-vlog-play-icon,
+    .newsroom-card:hover .newsroom-vlog-play-icon {
+      transform: scale(1.08);
+      background: #0071e3;
+    }
+    .newsroom-lead-body {
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .newsroom-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6e6e73;
+      font-variant-numeric: tabular-nums;
+    }
+    .newsroom-meta-topic {
+      color: #0071e3;
+    }
+    .newsroom-lead-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #1d1d1f;
+      text-wrap: balance;
+    }
+    .newsroom-lead-summary {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #515154;
+    }
+    .newsroom-lead-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    /* 3-Column Vlog & Blog Grid */
+    .newsroom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .newsroom-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .newsroom-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.09);
+      border-color: rgba(0, 113, 227, 0.3);
+    }
+    .newsroom-card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #052f55 0%, #0d1b2a 100%);
+      overflow: hidden;
+    }
+    .newsroom-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .newsroom-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: #1d1d1f;
+      text-wrap: balance;
+    }
+    .newsroom-card-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #515154;
+      flex: 1;
+    }
+    .newsroom-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 13px;
+    }
+    .newsroom-empty-state {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 48px 24px;
+      text-align: center;
+      color: #515154;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 960px) {
+      .newsroom-lead-card {
+        grid-template-columns: 1fr;
+      }
+      .newsroom-lead-media {
+        min-height: 220px;
+        aspect-ratio: 16 / 9;
+      }
+      .newsroom-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .newsroom-grid {
+        grid-template-columns: 1fr;
+      }
+      .newsroom-lead-body {
+        padding: 24px 20px;
+      }
+    }
+
     /* =========================================================
        CINEMATIC STUDIO UPGRADES & MICRO-INTERACTIONS
        ========================================================= */
@@ -4450,17 +4799,9 @@
       }
     }
     @media (max-width: 900px) {
-      .apple-mobile-menu-btn { display: flex; }
       .service-console-content { grid-template-columns: 1fr; }
       .playground-grid { grid-template-columns: 1fr; }
       .apple-final-cta-section { padding: 80px 20px; }
-      .apple-nav-actions {
-        order: 2;
-        gap: 8px;
-      }
-      .apple-mobile-menu-btn {
-        order: 3;
-      }
     }
 
   </style>
@@ -4490,9 +4831,8 @@
   <!-- Apple Global Header Bar -->
   <header class="apple-nav">
     <div class="apple-nav-container">
-      <a href="#/" class="apple-logo-link" onclick="navigateTo('/'); return false;" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+      <a href="#/" class="apple-logo-link" onclick="navigateTo('/'); return false;" aria-label="Vigorish Media Home" title="Vigorish Media" style="display: flex; align-items: center; text-decoration: none;">
         <img src="src/logo/logo.png" alt="Vigorish Media" class="brand-nav-logo" onerror="this.onerror=null; this.src='public/logo.png';" style="height: 28px; width: auto; object-fit: contain; filter: brightness(1.15);" />
-        <strong class="brand-nav-title">Vigorish Media</strong>
       </a>
 
       <ul class="apple-nav-links">
@@ -7582,56 +7922,51 @@
       </div>
     </section>
 
-    <!-- 7. INSIGHTS / NEWSROOM VIEW -->
+    <!-- 7. INSIGHTS / NEWSROOM VIEW (Tech Vlog & Blog Updates from BBC Technology) -->
     <section id="view-insights" class="view-page">
       <div class="apple-section-light">
         <div class="apple-container">
           <div class="apple-section-header">
             <div class="apple-section-eyebrow">Studio Newsroom</div>
-            <h1 class="apple-section-title">Insights on Brand Craft.</h1>
-            <p class="apple-section-desc">Perspectives, strategic playbooks, and creative methodologies from our Lusaka team.</p>
+            <h1 class="apple-section-title">Global Tech Dispatch.</h1>
+            <p class="apple-section-desc">
+              Regularly updated vlog and blog briefings across AI, silicon, cybersecurity, and digital platforms — sourced from BBC Technology.
+            </p>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
-            <div class="apple-case-card" onclick="openArticleModal('art-01')">
-              <div class="apple-case-img-box">
-                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&auto=format&fit=crop&q=80" 
-                     onerror="this.onerror=null; this.src='src/images/insights-01.jpg';" />
-              </div>
-              <div class="apple-case-body">
-                <div class="apple-case-category">STRATEGY</div>
-                <h4 class="apple-case-title">The Cost of Cheap Design for African Brands</h4>
-                <p class="apple-case-desc">Why low-fidelity graphics quietly drain corporate authority and suppress pricing power.</p>
-                <span class="apple-link-cta">Read article &gt;</span>
-              </div>
+          <div class="newsroom-toolbar">
+            <div class="newsroom-source-meta">
+              <span>Source:</span>
+              <a href="https://www.bbc.com/technology" target="_blank" rel="noopener noreferrer" class="newsroom-source-link">bbc.com/technology</a>
+              <span aria-hidden="true">&middot;</span>
+              <span id="newsroomSyncStatus">Synced 15 Dec 2026</span>
             </div>
 
-            <div class="apple-case-card" onclick="openArticleModal('art-02')">
-              <div class="apple-case-img-box">
-                <img src="https://images.unsplash.com/photo-1579869847558-8686c00d4375?w=800&auto=format&fit=crop&q=80" 
-                     onerror="this.onerror=null; this.src='src/images/insights-02.jpg';" />
+            <div class="newsroom-controls-row">
+              <div class="newsroom-filter-bar" role="tablist" aria-label="Filter Newsroom updates">
+                <button type="button" class="newsroom-filter-btn is-active" data-nr-filter="all" role="tab" aria-selected="true" onclick="filterNewsroom('all', this)">All Updates</button>
+                <button type="button" class="newsroom-filter-btn" data-nr-filter="vlog" role="tab" aria-selected="false" onclick="filterNewsroom('vlog', this)">Video Vlogs</button>
+                <button type="button" class="newsroom-filter-btn" data-nr-filter="ai" role="tab" aria-selected="false" onclick="filterNewsroom('ai', this)">AI &amp; Chips</button>
+                <button type="button" class="newsroom-filter-btn" data-nr-filter="cyber" role="tab" aria-selected="false" onclick="filterNewsroom('cyber', this)">Cybersecurity</button>
+                <button type="button" class="newsroom-filter-btn" data-nr-filter="platforms" role="tab" aria-selected="false" onclick="filterNewsroom('platforms', this)">Platforms</button>
+                <button type="button" class="newsroom-filter-btn" data-nr-filter="studio" role="tab" aria-selected="false" onclick="filterNewsroom('studio', this)">Studio Essays</button>
               </div>
-              <div class="apple-case-body">
-                <div class="apple-case-category">VIDEO MARKETING</div>
-                <h4 class="apple-case-title">Why Vertical 4K Video Outperforms Traditional Ads</h4>
-                <p class="apple-case-desc">How Zambian retail businesses can leverage short-form Reels to generate foot traffic.</p>
-                <span class="apple-link-cta">Read article &gt;</span>
-              </div>
-            </div>
 
-            <div class="apple-case-card" onclick="openArticleModal('art-03')">
-              <div class="apple-case-img-box">
-                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&auto=format&fit=crop&q=80" 
-                     onerror="this.onerror=null; this.src='src/images/insights-03.jpg';" />
-              </div>
-              <div class="apple-case-body">
-                <div class="apple-case-category">WEB ARCHITECTURE</div>
-                <h4 class="apple-case-title">Mobile Speed: The Unsung Hero of Zambian Web Conversions</h4>
-                <p class="apple-case-desc">Optimizing web performance for regional cellular connectivity and instant WhatsApp checkouts.</p>
-                <span class="apple-link-cta">Read article &gt;</span>
-              </div>
+              <button type="button" class="newsroom-refresh-btn" id="newsroomRefreshBtn" onclick="refreshNewsroomFeed(true)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <polyline points="21 3 21 9 15 9" />
+                </svg>
+                <span>Refresh Feed</span>
+              </button>
             </div>
           </div>
+
+          <!-- Featured Lead Tech Dispatch -->
+          <div id="newsroomLeadSlot"></div>
+
+          <!-- Regularly Updated Tech Vlog & Blog Grid -->
+          <div id="newsroomGridSlot" class="newsroom-grid"></div>
         </div>
       </div>
     </section>
@@ -9261,6 +9596,13 @@
         }, 120);
       }
 
+      // If user navigated to Newsroom, auto-sync latest BBC Technology dispatches
+      if (targetPath === '/insights') {
+        if (typeof refreshNewsroomFeed === 'function') {
+          setTimeout(() => refreshNewsroomFeed(false), 60);
+        }
+      }
+
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // Fast path for reduced motion or same page
@@ -10538,18 +10880,375 @@
       }
     }
 
+    // =====================================
+    // Tech Vlog & Blog Newsroom Engine (BBC Technology Source)
+    // =====================================
+    const NEWSROOM_CACHE_KEY = 'vm_newsroom_bbc_cache_v1';
+
+    const STUDIO_ESSAYS_DATA = [
+      {
+        id: 'art-01',
+        title: 'The Cost of Cheap Design for African Brands',
+        summary: 'Why low-fidelity graphics quietly drain corporate authority and suppress pricing power across competitive regional markets.',
+        link: '',
+        publishedLabel: 'Studio Essay',
+        thumbnail: 'src/images/insights-01.jpg',
+        format: 'blog',
+        topic: 'Brand Strategy',
+        categoryKey: 'studio',
+        studioTakeaway: 'At Vigorish Media, we engineer visual identity as commercial infrastructure — helping Zambian enterprises command higher margins from the very first 50 milliseconds of impression.'
+      }
+    ];
+
+    const BBC_TECH_SEED_ITEMS = [
+      {
+        id: 'bbc-1',
+        title: 'Dangerous AI incident could be weeks away, warns PM',
+        summary: 'Andy Burnham made the comments after meeting AI bosses on the sidelines of the G20 summit in Miami, underscoring growing urgency around AI safeguards.',
+        link: 'https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o',
+        publishedLabel: '15 Dec 2026',
+        thumbnail: 'https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7177/live/f68a3b50-f85c-11f1-8532-635291c868b6.jpg',
+        format: 'blog',
+        topic: 'AI & Chips',
+        categoryKey: 'ai'
+      },
+      {
+        id: 'bbc-2',
+        title: "Karan Johar on ending 'Koffee', single parenting and AI",
+        summary: "The BBC's Rajini Vaidyanathan sat down with the director-producer behind dozens of hit films to discuss storytelling, cinema evolution, and AI in media.",
+        link: 'https://www.bbc.co.uk/news/videos/ckx27ze80x2zo',
+        publishedLabel: '15 Dec 2026',
+        thumbnail: 'https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/0ea2/live/94a7b220-f792-11f1-a11e-7d1d67700488.jpg',
+        format: 'vlog',
+        topic: 'Video Vlog',
+        categoryKey: 'vlog'
+      },
+      {
+        id: 'bbc-3',
+        title: 'Will the Nvidia scandal help rival chip makers?',
+        summary: "With Nvidia's leadership facing scrutiny, analysts weigh whether competing AI silicon designers can capture enterprise data-center market share.",
+        link: 'https://www.bbc.co.uk/news/articles/cr8682j969d2o',
+        publishedLabel: '15 Dec 2026',
+        thumbnail: 'https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/50c6/live/98019350-f4a4-11f1-9cf6-916ee17e48f6.jpg',
+        format: 'blog',
+        topic: 'AI & Chips',
+        categoryKey: 'ai'
+      },
+      {
+        id: 'bbc-4',
+        title: 'UK must build more data centres to support AI, says ex-PM Blair',
+        summary: 'Ex-PM Tony Blair warned that sovereign compute infrastructure is essential — calling AI without modern data centres like the industrial revolution without coal.',
+        link: 'https://www.bbc.co.uk/news/articles/cjkgk7zqvweqo',
+        publishedLabel: '14 Dec 2026',
+        thumbnail: 'https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/9c4e/live/bc9f7ca0-f7eb-11f1-a11e-7d1d67700488.jpg',
+        format: 'blog',
+        topic: 'AI & Chips',
+        categoryKey: 'ai'
+      },
+      {
+        id: 'bbc-5',
+        title: 'Meta resolves outage after Instagram, Facebook and WhatsApp go down',
+        summary: 'A Meta spokesperson confirmed engineers restored messaging and social feeds globally after widespread disruption across mobile and desktop platforms.',
+        link: 'https://www.bbc.co.uk/news/articles/ckedq7xpxql7o',
+        publishedLabel: '14 Dec 2026',
+        thumbnail: 'https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/f97a/live/4956e470-f7a2-11f1-b770-bfef53247cca.jpg',
+        format: 'blog',
+        topic: 'Platforms & Media',
+        categoryKey: 'platforms'
+      },
+      {
+        id: 'bbc-6',
+        title: "Anthropic boss says 'we don't know how' AI models work",
+        summary: 'Dario Amodei compared training frontier neural networks to growing a biological plant rather than engineering a deterministic bridge.',
+        link: 'https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo',
+        publishedLabel: '14 Dec 2026',
+        thumbnail: 'https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e107/live/14a09ba0-f76a-11f1-8ba1-7542c16ae33b.jpg',
+        format: 'blog',
+        topic: 'AI & Chips',
+        categoryKey: 'ai'
+      },
+      {
+        id: 'bbc-7',
+        title: 'Ryanair and Jet2 hit by data breach on 575,000 passengers',
+        summary: 'Both European airlines disclosed unauthorized access to customer contact records, prompting renewed scrutiny of travel platform security posture.',
+        link: 'https://www.bbc.co.uk/news/articles/cwgkl47djn35o',
+        publishedLabel: '12 Dec 2026',
+        thumbnail: 'https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/3f13/live/83464970-8414-11f1-b3ec-1d7f0502d196.png',
+        format: 'blog',
+        topic: 'Cybersecurity',
+        categoryKey: 'cyber'
+      }
+    ];
+
+    let newsroomPosts = [...BBC_TECH_SEED_ITEMS];
+    let newsroomActiveFilter = 'all';
+    let newsroomLastFetchTs = 0;
+
+    function escapeNewsHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTakeawayForPost(post) {
+      if (post.studioTakeaway) return post.studioTakeaway;
+      if (post.format === 'vlog' || post.categoryKey === 'vlog') {
+        return 'Vigorish Media Takeaway: High-trust video vlogs and executive interviews cut through crowded feeds. Pairing crisp editorial pacing with clear positioning builds instant brand credibility.';
+      }
+      if (post.categoryKey === 'cyber') {
+        return 'Vigorish Media Takeaway: Digital trust starts with resilient web engineering. Every site we launch ships with TLS 1.3 encryption, hardened cloud hosting, and automated backups.';
+      }
+      if (post.categoryKey === 'platforms') {
+        return 'Vigorish Media Takeaway: Platform outages prove why businesses should never rely solely on rented social audiences — pair active social channels with your own high-speed website.';
+      }
+      return 'Vigorish Media Takeaway: As AI tools reshape global production and search discovery, strong original creative direction and authentic brand identity remain your sharpest competitive edge.';
+    }
+
+    function buildNewsroomFallbackSvg(topic) {
+      return `
+        <div class="newsroom-media-fallback" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="14" rx="3"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 18v3"></path>
+            <polygon points="10 8 15 11 10 14 10 8" fill="currentColor" stroke="none"></polygon>
+          </svg>
+          <span>${escapeNewsHtml(topic || 'Tech Dispatch')}</span>
+        </div>
+      `;
+    }
+
+    function renderNewsroom() {
+      const leadSlot = document.getElementById('newsroomLeadSlot');
+      const gridSlot = document.getElementById('newsroomGridSlot');
+      if (!leadSlot || !gridSlot) return;
+
+      let pool = [];
+      if (newsroomActiveFilter === 'studio') {
+        pool = STUDIO_ESSAYS_DATA;
+      } else if (newsroomActiveFilter === 'all') {
+        pool = [...newsroomPosts, ...STUDIO_ESSAYS_DATA];
+      } else {
+        pool = newsroomPosts.filter(p => p.categoryKey === newsroomActiveFilter || (newsroomActiveFilter === 'vlog' && p.format === 'vlog'));
+      }
+
+      if (pool.length === 0) {
+        leadSlot.innerHTML = '';
+        gridSlot.innerHTML = `
+          <div class="newsroom-empty-state">
+            <div style="font-size: 16px; font-weight: 700; color: #1d1d1f; margin-bottom: 6px;">No updates in this category yet</div>
+            <p style="font-size: 14px; margin-bottom: 16px;">Switch back to All Updates or refresh the live BBC Technology feed.</p>
+            <button type="button" class="btn-apple-pill" onclick="filterNewsroom('all', document.querySelector('[data-nr-filter=all]'))">Show All Updates</button>
+          </div>
+        `;
+        return;
+      }
+
+      const [lead, ...rest] = pool;
+      const leadFormatLabel = lead.format === 'vlog' ? 'Video Vlog' : 'Tech Blog';
+      const leadSourceLabel = lead.categoryKey === 'studio' ? 'Vigorish Studio' : 'BBC Technology';
+
+      leadSlot.innerHTML = `
+        <article class="newsroom-lead-card" tabindex="0" onclick="openArticleModal('${escapeNewsHtml(lead.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArticleModal('${escapeNewsHtml(lead.id)}');}">
+          <div class="newsroom-lead-media">
+            ${buildNewsroomFallbackSvg(lead.topic)}
+            ${lead.thumbnail ? `<img src="${escapeNewsHtml(lead.thumbnail)}" alt="${escapeNewsHtml(lead.title)}" loading="lazy" referrerPolicy="no-referrer" onerror="this.style.display='none'" />` : ''}
+            ${lead.format === 'vlog' ? `
+              <div class="newsroom-vlog-play" aria-hidden="true">
+                <div class="newsroom-vlog-play-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+          <div class="newsroom-lead-body">
+            <div class="newsroom-meta-line">
+              <span class="newsroom-meta-topic">${escapeNewsHtml(lead.topic)}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>${escapeNewsHtml(leadFormatLabel)}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>${escapeNewsHtml(lead.publishedLabel)}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>${escapeNewsHtml(leadSourceLabel)}</span>
+            </div>
+            <h2 class="newsroom-lead-title">${escapeNewsHtml(lead.title)}</h2>
+            <p class="newsroom-lead-summary">${escapeNewsHtml(lead.summary)}</p>
+            <div class="newsroom-lead-actions">
+              <span class="apple-link-cta" style="font-size: 14.5px;">Open Full Briefing &gt;</span>
+              ${lead.link ? `<a href="${escapeNewsHtml(lead.link)}" target="_blank" rel="noopener noreferrer" class="newsroom-source-link" style="font-size: 13.5px;" onclick="event.stopPropagation();">Read on BBC &gt;</a>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+
+      gridSlot.innerHTML = rest.map(post => {
+        const formatLabel = post.format === 'vlog' ? 'Video Vlog' : 'Tech Blog';
+        const srcLabel = post.categoryKey === 'studio' ? 'Vigorish Studio' : 'BBC Tech';
+        return `
+          <article class="newsroom-card" tabindex="0" onclick="openArticleModal('${escapeNewsHtml(post.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArticleModal('${escapeNewsHtml(post.id)}');}">
+            <div class="newsroom-card-media">
+              ${buildNewsroomFallbackSvg(post.topic)}
+              ${post.thumbnail ? `<img src="${escapeNewsHtml(post.thumbnail)}" alt="${escapeNewsHtml(post.title)}" loading="lazy" referrerPolicy="no-referrer" onerror="this.style.display='none'" />` : ''}
+              ${post.format === 'vlog' ? `
+                <div class="newsroom-vlog-play" aria-hidden="true">
+                  <div class="newsroom-vlog-play-icon" style="width: 44px; height: 44px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+            <div class="newsroom-card-body">
+              <div class="newsroom-meta-line">
+                <span class="newsroom-meta-topic">${escapeNewsHtml(post.topic)}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>${escapeNewsHtml(formatLabel)}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>${escapeNewsHtml(post.publishedLabel)}</span>
+              </div>
+              <h3 class="newsroom-card-title">${escapeNewsHtml(post.title)}</h3>
+              <p class="newsroom-card-desc">${escapeNewsHtml(post.summary)}</p>
+              <div class="newsroom-card-footer">
+                <span class="apple-link-cta" style="font-size: 13px;">Open Briefing &gt;</span>
+                <span style="font-size: 12px; color: #86868b; font-weight: 500;">${escapeNewsHtml(srcLabel)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterNewsroom(filterKey, btnEl) {
+      newsroomActiveFilter = filterKey || 'all';
+      document.querySelectorAll('.newsroom-filter-btn').forEach(btn => {
+        const isMatch = btn === btnEl || btn.getAttribute('data-nr-filter') === newsroomActiveFilter;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      renderNewsroom();
+      if (typeof playAppleHaptic === 'function') {
+        playAppleHaptic('click');
+      }
+    }
+    window.filterNewsroom = filterNewsroom;
+
+    async function refreshNewsroomFeed(manualTrigger = false) {
+      const now = Date.now();
+      const statusEl = document.getElementById('newsroomSyncStatus');
+      const refreshBtn = document.getElementById('newsroomRefreshBtn');
+
+      if (!manualTrigger && newsroomLastFetchTs && now - newsroomLastFetchTs < 10 * 60 * 1000) {
+        return;
+      }
+
+      if (refreshBtn) {
+        refreshBtn.classList.add('is-loading');
+        refreshBtn.disabled = true;
+      }
+      if (statusEl && manualTrigger) {
+        statusEl.textContent = 'Syncing BBC Technology...';
+      }
+
+      try {
+        const endpoint = manualTrigger ? '/api/newsroom/bbc-tech?refresh=1' : '/api/newsroom/bbc-tech';
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.items) && data.items.length > 0) {
+            newsroomPosts = data.items;
+            newsroomLastFetchTs = now;
+            try {
+              localStorage.setItem(NEWSROOM_CACHE_KEY, JSON.stringify({ items: newsroomPosts, fetchedAt: now }));
+            } catch (_) {}
+            renderNewsroom();
+            if (statusEl) {
+              const syncDate = new Date(data.fetchedAt || now);
+              statusEl.textContent = `Updated ${syncDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            }
+          } else if (statusEl) {
+            statusEl.textContent = 'Curated BBC Tech Dispatch';
+          }
+        }
+      } catch (_) {
+        if (statusEl) {
+          statusEl.textContent = 'Curated BBC Tech Dispatch';
+        }
+      } finally {
+        if (refreshBtn) {
+          refreshBtn.classList.remove('is-loading');
+          refreshBtn.disabled = false;
+        }
+      }
+    }
+    window.refreshNewsroomFeed = refreshNewsroomFeed;
+
+    (function initNewsroom() {
+      try {
+        const cached = localStorage.getItem(NEWSROOM_CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0 && Date.now() - (parsed.fetchedAt || 0) < 60 * 60 * 1000) {
+            newsroomPosts = parsed.items;
+            newsroomLastFetchTs = parsed.fetchedAt;
+          }
+        }
+      } catch (_) {}
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          renderNewsroom();
+          if ((window.location.hash || '').includes('/insights')) {
+            refreshNewsroomFeed(false);
+          }
+        });
+      } else {
+        renderNewsroom();
+        if ((window.location.hash || '').includes('/insights')) {
+          refreshNewsroomFeed(false);
+        }
+      }
+    })();
+
     function openArticleModal(id) {
       const content = document.getElementById('articleModalContent');
+      if (!content) return;
+      const allPosts = [...newsroomPosts, ...STUDIO_ESSAYS_DATA];
+      const post = allPosts.find(p => p.id === id) || allPosts[0];
+      if (!post) return;
+
+      const formatLabel = post.format === 'vlog' ? 'Video Vlog' : 'Tech Blog';
+      const sourceLabel = post.categoryKey === 'studio' ? 'Vigorish Studio Editorial' : 'Source: BBC Technology';
+      const takeaway = getTakeawayForPost(post);
+
       content.innerHTML = `
-        <div style="font-size: 11.5px; font-weight: 700; color: var(--apple-blue); text-transform: uppercase; margin-bottom: 8px;">Studio Insight</div>
-        <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 16px;">The Strategic Advantage of World-Class Design in Zambia</h2>
-        <p style="font-size: 15.5px; color: #444; line-height: 1.7; margin-bottom: 16px;">
-          In emerging markets, businesses frequently underestimate visual presentation. Yet data repeatedly proves that clients judge business trustworthiness within the first 50 milliseconds of viewing a brand's collateral or website.
+        <div class="newsroom-meta-line" style="margin-bottom: 10px;">
+          <span class="newsroom-meta-topic">${escapeNewsHtml(post.topic)}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>${escapeNewsHtml(formatLabel)}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>${escapeNewsHtml(post.publishedLabel)}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>${escapeNewsHtml(sourceLabel)}</span>
+        </div>
+        <h2 style="font-size: clamp(22px, 3vw, 28px); font-weight: 700; line-height: 1.25; color: #1d1d1f; margin-bottom: 16px;">${escapeNewsHtml(post.title)}</h2>
+        ${post.thumbnail ? `
+          <div style="position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 18px; background: #0d1b2a;">
+            ${buildNewsroomFallbackSvg(post.topic)}
+            <img src="${escapeNewsHtml(post.thumbnail)}" alt="${escapeNewsHtml(post.title)}" referrerPolicy="no-referrer" style="position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none'" />
+          </div>
+        ` : ''}
+        <p style="font-size: 15.5px; color: #3a3a3c; line-height: 1.7; margin-bottom: 16px;">
+          ${escapeNewsHtml(post.summary)}
         </p>
-        <p style="font-size: 15.5px; color: #444; line-height: 1.7; margin-bottom: 24px;">
-          At <strong class="brand-name-bold" style="color: #1d1d1f;">Vigorish Media</strong>, we treat brand identity as enterprise infrastructure — laying the groundwork for sustainable pricing power, consumer confidence, and regional brand equity.
-        </p>
-        <button class="btn-apple-pill" onclick="closeArticleModal(); navigateTo('/contact');">Discuss Your Brand Strategy</button>
+        <div style="padding: 16px 18px; border-radius: 12px; background: #f5f5f7; border: 1px solid rgba(0, 0, 0, 0.06); margin-bottom: 22px;">
+          <div style="font-size: 12px; font-weight: 700; color: #0071e3; margin-bottom: 6px;">Studio Perspective</div>
+          <p style="font-size: 14px; color: #48484a; line-height: 1.6; margin: 0;">${escapeNewsHtml(takeaway)}</p>
+        </div>
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
+          ${post.link ? `<a href="${escapeNewsHtml(post.link)}" target="_blank" rel="noopener noreferrer" class="btn-apple-pill" style="font-size: 14px; padding: 10px 22px;">${post.format === 'vlog' ? 'Watch Dispatch on BBC' : 'Read Full Story on BBC'} &gt;</a>` : ''}
+          <button type="button" class="btn-apple-secondary" style="font-size: 14px; padding: 10px 20px; color: #1d1d1f; border-color: rgba(0,0,0,0.16); background: #f5f5f7;" onclick="closeArticleModal(); navigateTo('/contact');">Discuss Tech Strategy</button>
+        </div>
       `;
       document.getElementById('articleModal').classList.add('open');
     }
